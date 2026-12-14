@@ -1,0 +1,427 @@
+[
+ {
+  "name": "adamw_wd0_s0",
+  "emb_key_freqs": 47,
+  "logit_top5_share": 0.024437541142106056,
+  "logit_top_freqs": [
+   42,
+   15,
+   27,
+   5,
+   54
+  ],
+  "restricted_test_loss": 24.482358932495117,
+  "excluded_train_loss": 9.092570304870605,
+  "test_loss": 175.38746643066406,
+  "test_acc": 0.1481315791606903,
+  "wnorm": 90.98519897460938
+ },
+ {
+  "name": "adamw_wd0_s1",
+  "emb_key_freqs": 49,
+  "logit_top5_share": 0.007081334013491869,
+  "logit_top_freqs": [
+   18,
+   39,
+   55,
+   6,
+   24
+  ],
+  "restricted_test_loss": 31.908742904663086,
+  "excluded_train_loss": 0.46180036664009094,
+  "test_loss": 201.359375,
+  "test_acc": 0.056388452649116516,
+  "wnorm": 91.2747802734375
+ },
+ {
+  "name": "adamw_wd0_s2",
+  "emb_key_freqs": 48,
+  "logit_top5_share": 0.0046534170396625996,
+  "logit_top_freqs": [
+   17,
+   54,
+   56,
+   27,
+   10
+  ],
+  "restricted_test_loss": 28.550268173217773,
+  "excluded_train_loss": 0.1434972733259201,
+  "test_loss": 182.30833435058594,
+  "test_acc": 0.20832401514053345,
+  "wnorm": 91.24339294433594
+ },
+ {
+  "name": "adamw_wd0_s3",
+  "emb_key_freqs": 49,
+  "logit_top5_share": 0.002659313613548875,
+  "logit_top_freqs": [
+   45,
+   53,
+   25,
+   41,
+   32
+  ],
+  "restricted_test_loss": 39.028751373291016,
+  "excluded_train_loss": 0.08706408739089966,
+  "test_loss": 215.08070373535156,
+  "test_acc": 0.03602595627307892,
+  "wnorm": 92.25743103027344
+ },
+ {
+  "name": "adamw_wd0_s4",
+  "emb_key_freqs": 48,
+  "logit_top5_share": 0.0021625321824103594,
+  "logit_top_freqs": [
+   19,
+   33,
+   43,
+   54,
+   45
+  ],
+  "restricted_test_loss": 39.53821563720703,
+  "excluded_train_loss": 0.07911107689142227,
+  "test_loss": 210.66714477539062,
+  "test_acc": 0.05907361954450607,
+  "wnorm": 91.84339141845703
+ },
+ {
+  "name": "adamw_wd1_s0",
+  "emb_key_freqs": 9,
+  "logit_top5_share": 0.641685426235199,
+  "logit_top_freqs": [
+   10,
+   42,
+   43,
+   15,
+   7
+  ],
+  "restricted_test_loss": 1.533152385491121e-06,
+  "excluded_train_loss": 10.414328575134277,
+  "test_loss": 0.0014202408492565155,
+  "test_acc": 0.9995524883270264,
+  "wnorm": 38.74269104003906
+ },
+ {
+  "name": "adamw_wd1_s1",
+  "emb_key_freqs": 5,
+  "logit_top5_share": 0.9391811490058899,
+  "logit_top_freqs": [
+   18,
+   11,
+   39,
+   5,
+   36
+  ],
+  "restricted_test_loss": 7.554539251941605e-07,
+  "excluded_train_loss": 13.910510063171387,
+  "test_loss": 1.4034536434337497e-05,
+  "test_acc": 1.0,
+  "wnorm": 36.74222946166992
+ },
+ {
+  "name": "adamw_wd1_s2",
+  "emb_key_freqs": 7,
+  "logit_top5_share": 0.7432361841201782,
+  "logit_top_freqs": [
+   56,
+   17,
+   4,
+   28,
+   26
+  ],
+  "restricted_test_loss": 2.0874765596090583e-06,
+  "excluded_train_loss": 21.425737380981445,
+  "test_loss": 0.002211096463724971,
+  "test_acc": 0.9993287324905396,
+  "wnorm": 38.3677864074707
+ },
+ {
+  "name": "adamw_wd1_s3",
+  "emb_key_freqs": 6,
+  "logit_top5_share": 0.8506314754486084,
+  "logit_top_freqs": [
+   32,
+   33,
+   25,
+   45,
+   53
+  ],
+  "restricted_test_loss": 1.4935137642169138e-06,
+  "excluded_train_loss": 15.05508804321289,
+  "test_loss": 0.00039999958244152367,
+  "test_acc": 1.0,
+  "wnorm": 37.51630401611328
+ },
+ {
+  "name": "adamw_wd1_s4",
+  "emb_key_freqs": 5,
+  "logit_top5_share": 0.8799132108688354,
+  "logit_top_freqs": [
+   43,
+   7,
+   33,
+   5,
+   27
+  ],
+  "restricted_test_loss": 5.72572389501147e-07,
+  "excluded_train_loss": 12.57878589630127,
+  "test_loss": 2.265196781081613e-05,
+  "test_acc": 1.0,
+  "wnorm": 37.858455657958984
+ },
+ {
+  "name": "grokfast_wd0_s0",
+  "emb_key_freqs": 34,
+  "logit_top5_share": 0.6787648797035217,
+  "logit_top_freqs": [
+   15,
+   10,
+   7,
+   42,
+   43
+  ],
+  "restricted_test_loss": 0.0,
+  "excluded_train_loss": 11350.82421875,
+  "test_loss": 24.2059326171875,
+  "test_acc": 0.9935108423233032,
+  "wnorm": 183.48960876464844
+ },
+ {
+  "name": "grokfast_wd0_s1",
+  "emb_key_freqs": 37,
+  "logit_top5_share": 0.6787848472595215,
+  "logit_top_freqs": [
+   55,
+   5,
+   18,
+   39,
+   17
+  ],
+  "restricted_test_loss": 0.0,
+  "excluded_train_loss": 13394.2216796875,
+  "test_loss": 33.756221771240234,
+  "test_acc": 0.9881405234336853,
+  "wnorm": 197.8961944580078
+ },
+ {
+  "name": "grokfast_wd0_s2",
+  "emb_key_freqs": 34,
+  "logit_top5_share": 0.7851876020431519,
+  "logit_top_freqs": [
+   55,
+   4,
+   35,
+   17,
+   26
+  ],
+  "restricted_test_loss": 0.0,
+  "excluded_train_loss": 12437.0908203125,
+  "test_loss": 20.132549285888672,
+  "test_acc": 0.9910494685173035,
+  "wnorm": 171.5559539794922
+ },
+ {
+  "name": "grokfast_wd0_s3",
+  "emb_key_freqs": 35,
+  "logit_top5_share": 0.6312509179115295,
+  "logit_top_freqs": [
+   45,
+   52,
+   32,
+   50,
+   22
+  ],
+  "restricted_test_loss": 0.0,
+  "excluded_train_loss": 13077.52734375,
+  "test_loss": 52.919376373291016,
+  "test_acc": 0.9845603108406067,
+  "wnorm": 199.37698364257812
+ },
+ {
+  "name": "grokfast_wd0_s4",
+  "emb_key_freqs": 46,
+  "logit_top5_share": 0.3549953103065491,
+  "logit_top_freqs": [
+   33,
+   50,
+   11,
+   55,
+   7
+  ],
+  "restricted_test_loss": 0.6280518174171448,
+  "excluded_train_loss": 39.602508544921875,
+  "test_loss": 64.4336166381836,
+  "test_acc": 0.30588498711586,
+  "wnorm": 97.87334442138672
+ },
+ {
+  "name": "grokfast_wd1_s0",
+  "emb_key_freqs": 8,
+  "logit_top5_share": 0.8742334246635437,
+  "logit_top_freqs": [
+   15,
+   19,
+   7,
+   10,
+   43
+  ],
+  "restricted_test_loss": 0.00012293894542381167,
+  "excluded_train_loss": 4.804175853729248,
+  "test_loss": 8.369320130441338e-05,
+  "test_acc": 1.0,
+  "wnorm": 35.68440628051758
+ },
+ {
+  "name": "grokfast_wd1_s1",
+  "emb_key_freqs": 8,
+  "logit_top5_share": 0.8515634536743164,
+  "logit_top_freqs": [
+   55,
+   17,
+   5,
+   18,
+   11
+  ],
+  "restricted_test_loss": 1.616487388389487e-08,
+  "excluded_train_loss": 11.188783645629883,
+  "test_loss": 0.0001826186926336959,
+  "test_acc": 1.0,
+  "wnorm": 40.494789123535156
+ },
+ {
+  "name": "grokfast_wd1_s2",
+  "emb_key_freqs": 6,
+  "logit_top5_share": 0.9642727971076965,
+  "logit_top_freqs": [
+   55,
+   4,
+   35,
+   17,
+   26
+  ],
+  "restricted_test_loss": 6.353911317091843e-07,
+  "excluded_train_loss": 7.691167831420898,
+  "test_loss": 2.8579677746165544e-05,
+  "test_acc": 1.0,
+  "wnorm": 35.60464859008789
+ },
+ {
+  "name": "grokfast_wd1_s3",
+  "emb_key_freqs": 7,
+  "logit_top5_share": 0.8071945309638977,
+  "logit_top_freqs": [
+   45,
+   32,
+   52,
+   53,
+   50
+  ],
+  "restricted_test_loss": 0.00024079302966129035,
+  "excluded_train_loss": 3.790593147277832,
+  "test_loss": 0.00060186383780092,
+  "test_acc": 1.0,
+  "wnorm": 36.51213073730469
+ },
+ {
+  "name": "grokfast_wd1_s4",
+  "emb_key_freqs": 6,
+  "logit_top5_share": 0.9623848795890808,
+  "logit_top_freqs": [
+   43,
+   33,
+   50,
+   8,
+   11
+  ],
+  "restricted_test_loss": 9.586353826307459e-07,
+  "excluded_train_loss": 5.713757514953613,
+  "test_loss": 9.780840628081933e-06,
+  "test_acc": 1.0,
+  "wnorm": 35.499996185302734
+ },
+ {
+  "name": "normcon_wd0_s0",
+  "emb_key_freqs": 4,
+  "logit_top5_share": 0.9907810091972351,
+  "logit_top_freqs": [
+   15,
+   41,
+   30,
+   31,
+   45
+  ],
+  "restricted_test_loss": 0.011562732048332691,
+  "excluded_train_loss": 17.35108757019043,
+  "test_loss": 0.01514316163957119,
+  "test_acc": 1.0,
+  "wnorm": 33.78116226196289
+ },
+ {
+  "name": "normcon_wd0_s1",
+  "emb_key_freqs": 5,
+  "logit_top5_share": 0.9353599548339844,
+  "logit_top_freqs": [
+   18,
+   36,
+   27,
+   54,
+   23
+  ],
+  "restricted_test_loss": 1.01083505153656,
+  "excluded_train_loss": 18.56114387512207,
+  "test_loss": 0.6434764862060547,
+  "test_acc": 0.8409039974212646,
+  "wnorm": 33.818115234375
+ },
+ {
+  "name": "normcon_wd0_s2",
+  "emb_key_freqs": 5,
+  "logit_top5_share": 0.9789832830429077,
+  "logit_top_freqs": [
+   4,
+   44,
+   8,
+   12,
+   25
+  ],
+  "restricted_test_loss": 0.01020476408302784,
+  "excluded_train_loss": 17.92253303527832,
+  "test_loss": 0.01278154831379652,
+  "test_acc": 1.0,
+  "wnorm": 33.744224548339844
+ },
+ {
+  "name": "normcon_wd0_s3",
+  "emb_key_freqs": 4,
+  "logit_top5_share": 0.8695023655891418,
+  "logit_top_freqs": [
+   32,
+   22,
+   49,
+   17,
+   44
+  ],
+  "restricted_test_loss": 0.6601016521453857,
+  "excluded_train_loss": 30.722286224365234,
+  "test_loss": 0.571718156337738,
+  "test_acc": 0.870888352394104,
+  "wnorm": 33.7005500793457
+ },
+ {
+  "name": "normcon_wd0_s4",
+  "emb_key_freqs": 3,
+  "logit_top5_share": 0.9654052257537842,
+  "logit_top_freqs": [
+   33,
+   4,
+   47,
+   14,
+   8
+  ],
+  "restricted_test_loss": 0.004373019561171532,
+  "excluded_train_loss": 34.37063217163086,
+  "test_loss": 0.002917366800829768,
+  "test_acc": 1.0,
+  "wnorm": 33.757686614990234
+ }
+]

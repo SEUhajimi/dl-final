@@ -1,0 +1,50 @@
+{
+ "member": {
+  "name": "grokfast_wd1_s1",
+  "seed": 1,
+  "lr": 0.001,
+  "wd": 1.0,
+  "gf_alpha": 0.9,
+  "gf_lamb": 5.0,
+  "norm_ratio": 0.0
+ },
+ "group": {
+  "task": "add",
+  "frac": 0.3,
+  "model": {
+   "p": 113,
+   "d_model": 128,
+   "n_heads": 4,
+   "d_mlp": 512,
+   "n_layers": 1,
+   "n_ctx": 3
+  },
+  "steps": 40000,
+  "eval_every": 50,
+  "fourier_every": 250,
+  "patience": 2000,
+  "ckpt_every": 0,
+  "betas": [
+   0.9,
+   0.98
+  ],
+  "warmup": 10
+ },
+ "stop_reason": "converged",
+ "last_step": 6650,
+ "t_mem": 650,
+ "t_grok_val": 2100,
+ "t_grok": 2100,
+ "t_grok99": 2200,
+ "final": {
+  "train_loss": 2.63746187556535e-07,
+  "train_acc": 1.0,
+  "val_loss": 0.001223783940076828,
+  "val_acc": 0.9995524883270264,
+  "test_loss": 0.00018261860532220453,
+  "test_acc": 1.0,
+  "wnorm": 40.494789123535156,
+  "emb_norm": 11.919721603393555
+ },
+ "wall_seconds": 2182.0331349372864
+}

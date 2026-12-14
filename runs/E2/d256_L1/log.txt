@@ -1,0 +1,10 @@
+16:26:26 [E2/d256_L1] start on cpu: [E2/d256_L1] 3 members, task=add frac=0.3 d=256 L=1
+16:38:54 [E2/d256_L1] step   1000  active   3      748s  train_acc [1.000,1.000]  test_acc [0.056,0.196]
+16:50:50 [E2/d256_L1] step   2000  active   3     1464s  train_acc [1.000,1.000]  test_acc [0.120,0.457]
+17:02:05 [E2/d256_L1] step   3000  active   3     2139s  train_acc [1.000,1.000]  test_acc [0.266,0.988]
+17:13:15 [E2/d256_L1] step   4000  active   3     2809s  train_acc [1.000,1.000]  test_acc [0.955,1.000]  finished ['s2']
+17:20:56 [E2/d256_L1] step   4950  active   2     3270s  train_acc [1.000,1.000]  test_acc [1.000,1.000]  finished ['s0']
+17:21:07 [E2/d256_L1] step   5000  active   1     3282s  train_acc [1.000,1.000]  test_acc [1.000,1.000]
+17:24:50 [E2/d256_L1] step   6000  active   1     3504s  train_acc [1.000,1.000]  test_acc [1.000,1.000]
+17:25:24 [E2/d256_L1] step   6150  active   1     3538s  train_acc [1.000,1.000]  test_acc [1.000,1.000]  finished ['s1']
+17:25:24 [E2/d256_L1] done

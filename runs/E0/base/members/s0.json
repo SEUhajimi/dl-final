@@ -1,0 +1,50 @@
+{
+ "member": {
+  "name": "s0",
+  "seed": 0,
+  "lr": 0.001,
+  "wd": 1.0,
+  "gf_alpha": 0.98,
+  "gf_lamb": 0.0,
+  "norm_ratio": 0.0
+ },
+ "group": {
+  "task": "add",
+  "frac": 0.3,
+  "model": {
+   "p": 113,
+   "d_model": 128,
+   "n_heads": 4,
+   "d_mlp": 512,
+   "n_layers": 1,
+   "n_ctx": 3
+  },
+  "steps": 40000,
+  "eval_every": 50,
+  "fourier_every": 250,
+  "patience": 0,
+  "ckpt_every": 1000,
+  "betas": [
+   0.9,
+   0.98
+  ],
+  "warmup": 10
+ },
+ "stop_reason": "max_steps",
+ "last_step": 40000,
+ "t_mem": 150,
+ "t_grok_val": 4150,
+ "t_grok": 4150,
+ "t_grok99": 4450,
+ "final": {
+  "train_loss": 6.023590322001837e-05,
+  "train_acc": 1.0,
+  "val_loss": 0.002098085591569543,
+  "val_acc": 0.9995524883270264,
+  "test_loss": 0.0017264451598748565,
+  "test_acc": 0.9995524883270264,
+  "wnorm": 34.37592697143555,
+  "emb_norm": 14.417784690856934
+ },
+ "wall_seconds": 2373.280254840851
+}

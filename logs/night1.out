@@ -1,0 +1,151 @@
+14:10:49 [E4/grokfast] start on mps: [E4/grokfast] 32 members, task=add frac=0.3 d=128 L=1
+14:18:14 [E4/grokfast] step   1000  active  32      445s  train_acc [0.999,1.000]  test_acc [0.019,0.289]
+14:25:11 [E4/grokfast] step   2000  active  32      862s  train_acc [1.000,1.000]  test_acc [0.027,0.997]
+14:32:27 [E4/grokfast] step   3000  active  32     1298s  train_acc [0.990,1.000]  test_acc [0.035,1.000]
+14:32:48 [E4/grokfast] step   3050  active  32     1319s  train_acc [0.986,1.000]  test_acc [0.034,1.000]  finished ['gf_a0.95_l5_s0']
+14:33:08 [E4/grokfast] step   3100  active  31     1339s  train_acc [0.999,1.000]  test_acc [0.037,1.000]  finished ['gf_a0.95_l5_s1']
+14:37:43 [E4/grokfast] step   3800  active  30     1614s  train_acc [1.000,1.000]  test_acc [0.046,1.000]  finished ['gf_a0.9_l5_s1']
+14:38:59 [E4/grokfast] step   4000  active  29     1690s  train_acc [1.000,1.000]  test_acc [0.050,1.000]
+14:39:18 [E4/grokfast] step   4050  active  29     1709s  train_acc [1.000,1.000]  test_acc [0.049,1.000]  finished ['gf_a0.9_l2_s0']
+14:45:36 [E4/grokfast] step   5000  active  28     2087s  train_acc [1.000,1.000]  test_acc [0.087,1.000]  finished ['gf_a0.9_l0.5_s0']
+14:47:39 [E4/grokfast] step   5300  active  27     2210s  train_acc [1.000,1.000]  test_acc [0.099,1.000]  finished ['gf_a0.95_l2_s0']
+14:48:18 [E4/grokfast] step   5400  active  26     2249s  train_acc [1.000,1.000]  test_acc [0.106,1.000]  finished ['gf_a0.98_l5_s1']
+14:48:56 [E4/grokfast] step   5500  active  25     2287s  train_acc [0.983,1.000]  test_acc [0.111,1.000]  finished ['gf_a0.9_l1_s0', 'gf_a0.9_l5_s0']
+14:49:13 [E4/grokfast] step   5550  active  23     2304s  train_acc [0.912,1.000]  test_acc [0.114,1.000]  finished ['gf_a0.95_l1_s0']
+14:50:36 [E4/grokfast] step   5800  active  22     2387s  train_acc [1.000,1.000]  test_acc [0.123,1.000]  finished ['gf_a0.95_l0.5_s0']
+14:51:39 [E4/grokfast] step   6000  active  21     2450s  train_acc [1.000,1.000]  test_acc [0.149,1.000]
+14:52:11 [E4/grokfast] step   6100  active  21     2482s  train_acc [1.000,1.000]  test_acc [0.149,1.000]  finished ['gf_a0.9_l2_s1']
+14:55:43 [E4/grokfast] step   6800  active  20     2694s  train_acc [1.000,1.000]  test_acc [0.254,1.000]  finished ['gf_a0.98_l2_s0']
+14:55:57 [E4/grokfast] step   6850  active  19     2708s  train_acc [1.000,1.000]  test_acc [0.248,1.000]  finished ['gf_a0.98_l1_s0', 'gf_a0.98_l5_s0']
+14:56:23 [E4/grokfast] step   6950  active  17     2734s  train_acc [0.998,1.000]  test_acc [0.275,1.000]  finished ['gf_a0.95_l2_s1', 'gf_a0.98_l0.5_s0']
+14:56:34 [E4/grokfast] step   7000  active  15     2745s  train_acc [1.000,1.000]  test_acc [0.282,1.000]
+15:00:21 [E4/grokfast] step   8000  active  15     2972s  train_acc [1.000,1.000]  test_acc [0.695,1.000]  finished ['gf_a0.98_l0.5_s1']
+15:01:14 [E4/grokfast] step   8250  active  14     3025s  train_acc [1.000,1.000]  test_acc [0.762,1.000]  finished ['gf_a0.95_l1_s1']
+15:01:23 [E4/grokfast] step   8300  active  13     3034s  train_acc [0.967,1.000]  test_acc [0.779,1.000]  finished ['gf_a0.99_l0.5_s0']
+15:01:32 [E4/grokfast] step   8350  active  12     3043s  train_acc [0.997,1.000]  test_acc [0.794,1.000]  finished ['gf_a0.9_l1_s1', 'gf_a0.99_l1_s0']
+15:02:18 [E4/grokfast] step   8650  active  10     3089s  train_acc [1.000,1.000]  test_acc [0.840,1.000]  finished ['gf_a0.95_l0.5_s1']
+15:03:06 [E4/grokfast] step   9000  active   9     3137s  train_acc [1.000,1.000]  test_acc [0.963,1.000]
+15:03:39 [E4/grokfast] step   9250  active   9     3170s  train_acc [1.000,1.000]  test_acc [0.977,1.000]  finished ['gf_a0.98_l2_s1']
+15:03:57 [E4/grokfast] step   9400  active   8     3188s  train_acc [1.000,1.000]  test_acc [0.981,1.000]  finished ['gf_a0.99_l2_s0']
+15:04:13 [E4/grokfast] step   9550  active   7     3204s  train_acc [1.000,1.000]  test_acc [0.986,1.000]  finished ['gf_a0.99_l2_s1']
+15:04:45 [E4/grokfast] step   9900  active   6     3236s  train_acc [0.983,1.000]  test_acc [0.932,1.000]  finished ['gf_a0.9_l0.5_s1']
+15:04:52 [E4/grokfast] step  10000  active   5     3243s  train_acc [1.000,1.000]  test_acc [0.964,1.000]
+15:05:38 [E4/grokfast] step  10600  active   5     3289s  train_acc [1.000,1.000]  test_acc [0.987,1.000]  finished ['gf_a0.98_l1_s1']
+15:06:03 [E4/grokfast] step  11000  active   4     3314s  train_acc [1.000,1.000]  test_acc [0.998,1.000]  finished ['gf_a0.99_l0.5_s1']
+15:06:05 [E4/grokfast] step  11050  active   3     3316s  train_acc [1.000,1.000]  test_acc [0.998,1.000]  finished ['gf_a0.99_l1_s1']
+15:06:36 [E4/grokfast] step  12000  active   2     3347s  train_acc [1.000,1.000]  test_acc [0.992,0.995]
+15:07:08 [E4/grokfast] step  13000  active   2     3379s  train_acc [1.000,1.000]  test_acc [0.964,0.970]
+15:07:40 [E4/grokfast] step  14000  active   2     3411s  train_acc [1.000,1.000]  test_acc [0.995,1.000]
+15:08:11 [E4/grokfast] step  15000  active   2     3442s  train_acc [1.000,1.000]  test_acc [0.991,1.000]
+15:08:41 [E4/grokfast] step  16000  active   2     3472s  train_acc [1.000,1.000]  test_acc [0.953,0.994]
+15:09:13 [E4/grokfast] step  17000  active   2     3504s  train_acc [1.000,1.000]  test_acc [0.972,0.998]
+15:09:44 [E4/grokfast] step  18000  active   2     3535s  train_acc [1.000,1.000]  test_acc [0.996,1.000]
+15:10:15 [E4/grokfast] step  19000  active   2     3566s  train_acc [1.000,1.000]  test_acc [0.970,0.993]
+15:10:47 [E4/grokfast] step  20000  active   2     3598s  train_acc [0.830,1.000]  test_acc [0.795,0.970]  finished ['gf_a0.99_l5_s0', 'gf_a0.99_l5_s1']
+15:10:47 [E4/grokfast] done
+15:10:47 [E4/normcon] start on mps: [E4/normcon] 12 members, task=add frac=0.3 d=128 L=1
+15:13:49 [E4/normcon] step   1000  active  12      182s  train_acc [0.014,1.000]  test_acc [0.014,1.000]
+15:14:51 [E4/normcon] step   1350  active  12      244s  train_acc [0.012,1.000]  test_acc [0.012,1.000]  finished ['nc_r0.8_s0']
+15:16:40 [E4/normcon] step   2000  active  11      352s  train_acc [0.017,0.901]  test_acc [0.011,0.758]
+15:19:22 [E4/normcon] step   3000  active  11      515s  train_acc [0.013,0.911]  test_acc [0.010,0.772]
+15:22:06 [E4/normcon] step   4000  active  11      679s  train_acc [0.017,0.914]  test_acc [0.013,0.778]
+15:24:47 [E4/normcon] step   5000  active  11      839s  train_acc [0.014,0.907]  test_acc [0.012,0.749]
+15:27:31 [E4/normcon] step   6000  active  11     1004s  train_acc [0.012,0.897]  test_acc [0.011,0.734]
+15:30:16 [E4/normcon] step   7000  active  11     1168s  train_acc [0.015,0.914]  test_acc [0.012,0.759]
+15:33:00 [E4/normcon] step   8000  active  11     1333s  train_acc [0.014,0.916]  test_acc [0.011,0.763]
+15:35:42 [E4/normcon] step   9000  active  11     1495s  train_acc [0.014,0.928]  test_acc [0.013,0.782]
+15:38:27 [E4/normcon] step  10000  active  11     1659s  train_acc [0.015,0.919]  test_acc [0.010,0.781]
+15:41:09 [E4/normcon] step  11000  active  11     1821s  train_acc [0.014,0.910]  test_acc [0.011,0.771]
+15:43:49 [E4/normcon] step  12000  active  11     1982s  train_acc [0.014,0.926]  test_acc [0.009,0.787]
+15:46:30 [E4/normcon] step  13000  active  11     2142s  train_acc [0.011,0.914]  test_acc [0.009,0.774]
+15:49:09 [E4/normcon] step  14000  active  11     2302s  train_acc [0.014,0.924]  test_acc [0.012,0.780]
+15:51:47 [E4/normcon] step  15000  active  11     2460s  train_acc [0.016,0.932]  test_acc [0.013,0.789]
+15:54:24 [E4/normcon] step  16000  active  11     2617s  train_acc [0.013,0.925]  test_acc [0.011,0.788]
+15:57:03 [E4/normcon] step  17000  active  11     2776s  train_acc [0.014,0.909]  test_acc [0.012,0.764]
+15:59:43 [E4/normcon] step  18000  active  11     2936s  train_acc [0.016,0.914]  test_acc [0.013,0.776]
+16:02:22 [E4/normcon] step  19000  active  11     3094s  train_acc [0.009,0.922]  test_acc [0.009,0.785]
+16:04:59 [E4/normcon] step  20000  active  11     3251s  train_acc [0.012,0.882]  test_acc [0.010,0.736]  finished ['nc_r0.2_s0', 'nc_r0.2_s1', 'nc_r0.3_s0', 'nc_r0.3_s1', 'nc_r0.4_s0', 'nc_r0.4_s1', 'nc_r0.5_s0', 'nc_r0.5_s1', 'nc_r0.6_s0', 'nc_r0.6_s1', 'nc_r0.8_s1']
+16:04:59 [E4/normcon] done
+config                   mean t_grok(val)  final val acc  n
+gf_a0.9_l5                           1775         0.9960  2
+gf_a0.95_l5                          1825         1.0000  2
+gf_a0.9_l2                           3775         1.0000  2
+gf_a0.98_l5                          3950         1.0000  2
+gf_a0.95_l2                          4675         1.0000  2
+gf_a0.99_l5                          4850         0.8798  2
+gf_a0.95_l1                          5050         0.9989  2
+gf_a0.9_l1                           5200         0.9997  2
+gf_a0.95_l0.5                        5425         0.9992  2
+gf_a0.9_l0.5                         5725         0.9994  2
+gf_a0.98_l0.5                        5900         0.9996  2
+gf_a0.98_l2                          6250         1.0000  2
+gf_a0.98_l1                          6950         0.9998  2
+gf_a0.99_l2                          6975         1.0000  2
+gf_a0.99_l0.5                        7700         0.9998  2
+gf_a0.99_l1                          8000         0.9953  2
+nc_r0.8                             10176         0.8671  2
+nc_r0.5                             20001         0.3061  2
+nc_r0.6                             20001         0.2682  2
+nc_r0.4                             20001         0.1365  2
+nc_r0.3                             20001         0.0454  2
+nc_r0.2                             20001         0.0097  2
+-> {'gf_alpha': 0.9, 'gf_lamb': 5.0, 'norm_ratio': 0.8, 'selected_from': 'runs/E4 + runs/E4b (validation accuracy only)', 'gf_key': 'gf_a0.9_l5', 'nc_key': 'nc_r0.8'}
+16:05:01 [E3/methods] start on mps: [E3/methods] 25 members, task=add frac=0.3 d=128 L=1
+16:11:16 [E3/methods] step   1000  active  25      374s  train_acc [0.813,1.000]  test_acc [0.025,1.000]
+16:17:22 [E3/methods] step   2000  active  25      740s  train_acc [0.918,1.000]  test_acc [0.026,1.000]
+16:19:31 [E3/methods] step   2350  active  25      869s  train_acc [0.933,1.000]  test_acc [0.024,1.000]  finished ['normcon_wd0_s2']
+16:19:49 [E3/methods] step   2400  active  24      887s  train_acc [0.936,1.000]  test_acc [0.023,1.000]  finished ['normcon_wd0_s0', 'normcon_wd0_s4']
+16:23:03 [E3/methods] step   3000  active  22     1081s  train_acc [0.942,1.000]  test_acc [0.027,1.000]
+16:28:20 [E3/methods] step   4000  active  22     1398s  train_acc [0.945,1.000]  test_acc [0.029,1.000]
+16:28:51 [E3/methods] step   4100  active  22     1429s  train_acc [0.947,1.000]  test_acc [0.029,1.000]  finished ['grokfast_wd1_s2']
+16:33:26 [E3/methods] step   5000  active  21     1704s  train_acc [0.944,1.000]  test_acc [0.029,1.000]  finished ['grokfast_wd1_s0', 'grokfast_wd1_s4']
+16:38:26 [E3/methods] step   6000  active  19     2004s  train_acc [0.944,1.000]  test_acc [0.026,1.000]
+16:40:07 [E3/methods] step   6350  active  19     2105s  train_acc [0.951,1.000]  test_acc [0.030,1.000]  finished ['adamw_wd1_s0']
+16:41:24 [E3/methods] step   6650  active  18     2182s  train_acc [0.949,1.000]  test_acc [0.030,1.000]  finished ['grokfast_wd1_s1']
+16:42:52 [E3/methods] step   7000  active  17     2270s  train_acc [0.953,1.000]  test_acc [0.031,1.000]
+16:45:50 [E3/methods] step   7700  active  17     2448s  train_acc [0.954,1.000]  test_acc [0.031,1.000]  finished ['grokfast_wd1_s3']
+16:46:59 [E3/methods] step   8000  active  16     2517s  train_acc [0.954,1.000]  test_acc [0.031,1.000]
+16:50:28 [E3/methods] step   8900  active  16     2726s  train_acc [0.952,1.000]  test_acc [0.029,0.999]  finished ['adamw_wd1_s2']
+16:50:51 [E3/methods] step   9000  active  15     2749s  train_acc [0.954,1.000]  test_acc [0.029,0.999]
+16:54:32 [E3/methods] step  10000  active  15     2970s  train_acc [0.954,1.000]  test_acc [0.023,1.000]
+16:58:12 [E3/methods] step  11000  active  15     3190s  train_acc [0.953,1.000]  test_acc [0.037,1.000]
+17:01:06 [E3/methods] step  11800  active  15     3364s  train_acc [0.953,1.000]  test_acc [0.034,1.000]  finished ['adamw_wd1_s4']
+17:01:46 [E3/methods] step  12000  active  14     3404s  train_acc [0.957,1.000]  test_acc [0.034,1.000]
+17:02:46 [E3/methods] step  12300  active  14     3464s  train_acc [0.957,1.000]  test_acc [0.034,1.000]  finished ['adamw_wd1_s3']
+17:03:14 [E3/methods] step  12450  active  13     3492s  train_acc [0.958,1.000]  test_acc [0.033,1.000]  finished ['adamw_wd1_s1']
+17:04:49 [E3/methods] step  13000  active  12     3587s  train_acc [0.955,1.000]  test_acc [0.032,0.878]
+17:07:41 [E3/methods] step  14000  active  12     3759s  train_acc [0.896,1.000]  test_acc [0.030,0.885]
+17:10:33 [E3/methods] step  15000  active  12     3931s  train_acc [0.954,1.000]  test_acc [0.039,0.872]
+17:13:24 [E3/methods] step  16000  active  12     4102s  train_acc [0.954,1.000]  test_acc [0.040,0.882]
+17:16:19 [E3/methods] step  17000  active  12     4277s  train_acc [0.956,1.000]  test_acc [0.035,0.918]
+17:19:12 [E3/methods] step  18000  active  12     4450s  train_acc [0.951,1.000]  test_acc [0.032,0.939]
+17:21:59 [E3/methods] step  19000  active  12     4617s  train_acc [0.956,1.000]  test_acc [0.042,0.951]
+17:24:46 [E3/methods] step  20000  active  12     4784s  train_acc [0.955,1.000]  test_acc [0.039,0.966]
+17:27:38 [E3/methods] step  21000  active  12     4956s  train_acc [0.956,1.000]  test_acc [0.024,0.976]
+17:30:29 [E3/methods] step  22000  active  12     5127s  train_acc [0.955,1.000]  test_acc [0.037,0.978]
+17:33:19 [E3/methods] step  23000  active  12     5297s  train_acc [0.952,1.000]  test_acc [0.038,0.979]
+17:36:13 [E3/methods] step  24000  active  12     5471s  train_acc [0.956,1.000]  test_acc [0.034,0.983]
+17:39:07 [E3/methods] step  25000  active  12     5645s  train_acc [0.954,1.000]  test_acc [0.031,0.985]
+17:41:58 [E3/methods] step  26000  active  12     5816s  train_acc [0.954,1.000]  test_acc [0.038,0.986]
+17:44:50 [E3/methods] step  27000  active  12     5988s  train_acc [0.952,1.000]  test_acc [0.035,0.988]
+17:47:41 [E3/methods] step  28000  active  12     6159s  train_acc [0.955,1.000]  test_acc [0.037,0.989]
+17:50:32 [E3/methods] step  29000  active  12     6330s  train_acc [0.951,1.000]  test_acc [0.031,0.993]
+17:53:23 [E3/methods] step  30000  active  12     6501s  train_acc [0.954,1.000]  test_acc [0.036,0.992]
+17:56:14 [E3/methods] step  31000  active  12     6672s  train_acc [0.952,1.000]  test_acc [0.034,0.992]
+17:59:15 [E3/methods] step  32000  active  12     6853s  train_acc [0.954,1.000]  test_acc [0.036,0.996]
+18:02:21 [E3/methods] step  33000  active  12     7039s  train_acc [0.954,1.000]  test_acc [0.035,0.995]
+18:05:18 [E3/methods] step  34000  active  12     7216s  train_acc [0.956,1.000]  test_acc [0.034,0.991]
+18:07:26 [E3/methods] step  34700  active  12     7344s  train_acc [0.955,1.000]  test_acc [0.042,0.991]  finished ['grokfast_wd0_s2']
+18:08:25 [E3/methods] step  35000  active  11     7403s  train_acc [0.955,1.000]  test_acc [0.038,0.991]
+18:11:18 [E3/methods] step  36000  active  11     7576s  train_acc [0.954,1.000]  test_acc [0.036,0.991]
+18:14:03 [E3/methods] step  37000  active  11     7741s  train_acc [0.955,1.000]  test_acc [0.033,0.993]
+18:16:46 [E3/methods] step  38000  active  11     7905s  train_acc [0.956,1.000]  test_acc [0.037,0.994]
+18:19:29 [E3/methods] step  39000  active  11     8067s  train_acc [0.956,1.000]  test_acc [0.036,0.994]
+18:21:14 [E3/methods] step  39650  active  11     8172s  train_acc [0.955,1.000]  test_acc [0.035,0.994]  finished ['grokfast_wd0_s0']
+18:22:07 [E3/methods] step  40000  active  10     8225s  train_acc [0.956,1.000]  test_acc [0.036,0.988]  finished ['adamw_wd0_s0', 'adamw_wd0_s1', 'adamw_wd0_s2', 'adamw_wd0_s3', 'adamw_wd0_s4', 'grokfast_wd0_s1', 'grokfast_wd0_s3', 'grokfast_wd0_s4', 'normcon_wd0_s1', 'normcon_wd0_s3']
+18:22:07 [E3/methods] done
+18:22:09 [E1/f0.2] start on mps: [E1/f0.2] 15 members, task=add frac=0.2 d=128 L=1
+18:24:55 [E1/f0.2] step   1000  active  15      165s  train_acc [1.000,1.000]  test_acc [0.012,0.045]
+18:28:15 [E1/f0.2] step   2000  active  15      365s  train_acc [1.000,1.000]  test_acc [0.013,0.052]
+18:32:35 [E1/f0.2] step   3000  active  15      625s  train_acc [1.000,1.000]  test_acc [0.015,0.052]
+18:35:12 [E1/f0.2] step   4000  active  15      782s  train_acc [1.000,1.000]  test_acc [0.011,0.053]

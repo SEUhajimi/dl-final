@@ -1,0 +1,8 @@
+{
+ "gf_alpha": 0.9,
+ "gf_lamb": 5.0,
+ "norm_ratio": 0.8,
+ "selected_from": "runs/E4 + runs/E4b (validation accuracy only)",
+ "gf_key": "gf_a0.9_l5",
+ "nc_key": "nc_r0.8"
+}

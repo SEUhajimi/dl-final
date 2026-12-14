@@ -1,0 +1,13 @@
+15:54:50 [E2/d128_L1] start on cpu: [E2/d128_L1] 3 members, task=add frac=0.3 d=128 L=1
+15:59:13 [E2/d128_L1] step   1000  active   3      263s  train_acc [1.000,1.000]  test_acc [0.050,0.190]
+16:03:34 [E2/d128_L1] step   2000  active   3      525s  train_acc [1.000,1.000]  test_acc [0.063,0.273]
+16:07:51 [E2/d128_L1] step   3000  active   3      781s  train_acc [1.000,1.000]  test_acc [0.081,0.490]
+16:12:04 [E2/d128_L1] step   4000  active   3     1034s  train_acc [0.999,1.000]  test_acc [0.096,0.979]
+16:16:14 [E2/d128_L1] step   5000  active   3     1284s  train_acc [1.000,1.000]  test_acc [0.141,0.998]
+16:16:52 [E2/d128_L1] step   5150  active   3     1322s  train_acc [1.000,1.000]  test_acc [0.147,0.999]  finished ['s0']
+16:19:20 [E2/d128_L1] step   6000  active   2     1471s  train_acc [1.000,1.000]  test_acc [0.233,0.904]
+16:22:14 [E2/d128_L1] step   7000  active   2     1644s  train_acc [1.000,1.000]  test_acc [0.694,0.997]
+16:24:46 [E2/d128_L1] step   7900  active   2     1797s  train_acc [1.000,1.000]  test_acc [0.994,1.000]  finished ['s2']
+16:24:56 [E2/d128_L1] step   8000  active   1     1807s  train_acc [1.000,1.000]  test_acc [0.998,0.998]
+16:26:26 [E2/d128_L1] step   8900  active   1     1896s  train_acc [1.000,1.000]  test_acc [1.000,1.000]  finished ['s1']
+16:26:26 [E2/d128_L1] done

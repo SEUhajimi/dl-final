@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pt
+runs/**/ckpt/
+.DS_Store
+.ipynb_checkpoints/
+project3.pdf
