@@ -57,8 +57,12 @@ def e4():
 
 
 def e4b():
-    """Grid extension: the best E4 Grokfast setting was at the lambda boundary (5) -> try larger lambda."""
-    g = GroupCfg(task="add", frac=0.3, steps=20_000, patience=1000)
+    """Grid extension: the best E4 Grokfast setting was at the lambda boundary (5) -> try larger lambda.
+
+    Budget 8k steps: in a first attempt every member passed 95% val acc within 4k steps but none stayed
+    >= 99% for 1000 steps (unstable), so the early stop never fired; t_grok_val is unaffected by the cut.
+    """
+    g = GroupCfg(task="add", frac=0.3, steps=8_000, patience=1000)
     gf = [MemberCfg(f"gf_a{fmt(a)}_l{fmt(l)}_s{s}", seed=s, wd=1.0, gf_alpha=a, gf_lamb=l)
           for a, l, s in itertools.product([0.8, 0.9, 0.95], [10.0, 20.0], [0, 1])]
     return [("grokfast_hi", g, gf)]

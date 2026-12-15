@@ -1,0 +1,96 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,caption,subcaption}
+\usepackage[numbers,sort&compress]{natbib}
+\hypersetup{colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\captionsetup{font=small}
+
+\title{What Sets the Grokking Delay, and Do Accelerators Work the Same Way?}
+\author{TODO team member names \\ \small Code: TODO GitHub URL}
+\date{NYU Deep Learning, Fall 2026 --- Project 3}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Small transformers trained on modular addition memorise their training set within a few hundred steps but generalise
+only thousands of steps later (``grokking''). We reproduce this at small scale and ask what sets the length of the
+delay and whether two published accelerators---Grokfast gradient filtering and a weight-norm constraint---shorten it
+by reaching the same solution faster. Training many independent models in one vectorised ensemble lets us use 3--5
+seeds for every configuration. \todo{summary of findings: wd/data phase diagram; Grokfast $\approx4\times$ (not
+$50\times$); norm constraint removes the delay but fails on some seeds; without weight decay Grokfast still builds the
+Fourier circuit but never cleans up memorisation; the key frequencies are largely fixed by the seed.}
+\end{abstract}
+
+\section{Introduction}
+\todo{motivation: grokking as a lens on generalisation; research question; contributions list.}
+
+\section{Related work}
+Grokking was reported by \citet{power2022grokking}. \citet{nanda2023progress} reverse-engineered the modular-addition
+network: it embeds inputs on a few ``key'' Fourier frequencies and computes $\cos(w(a+b-c))$ via trigonometric
+identities; their progress measures (restricted / excluded loss) show the circuit forms gradually during the plateau,
+followed by a ``cleanup'' phase driven by weight decay. \citet{liu2022effective} relate grokking to representation
+learning; \citet{liu2023omnigrok} attribute it to a mismatch between the initial weight norm and the norm of generalising
+solutions and remove the delay by constraining the norm. \citet{varma2023circuit} explain it via circuit efficiency.
+\citet{lee2024grokfast} amplify the slow (low-frequency) component of the gradient and report up to $50\times$ faster
+grokking. \citet{thilak2022slingshot} and \citet{prieto2025edge} link late-training instabilities and grokking without
+weight decay to optimiser dynamics and floating-point softmax collapse. \citet{minegishi2023tickets} argue that a
+``grokking ticket'' sub-network, not the norm alone, explains delayed generalisation. \citet{zhong2023clock} show that
+different training choices yield different algorithms for modular addition.
+
+\section{Method}
+\paragraph{Task and data.} $c=(a+b)\bmod p$ with $p=113$; inputs are the token sequences \texttt{a b =} and the
+model predicts $c$ at the last position. All $p^2=12{,}769$ pairs are split per seed into a training fraction $f$
+(default $0.3$) and the remaining pairs 50/50 into validation and test. Validation is used only to select method
+hyper-parameters; every reported number is on test.
+\paragraph{Model and baseline.} One-layer transformer as in \citet{nanda2023progress}: $d_\text{model}=128$, 4 heads,
+ReLU MLP with $d_\text{mlp}=512$, learned positional embeddings, no LayerNorm ($\approx$227k parameters). Full-batch
+AdamW \citep{loshchilov2019adamw}, learning rate $10^{-3}$, $\beta=(0.9,0.98)$, weight decay $1$, 10-step warmup.
+\paragraph{Accelerators.} \emph{Grokfast-EMA}: $\bar g_t=\alpha\bar g_{t-1}+(1-\alpha)g_t$, the optimiser receives
+$g_t+\lambda\bar g_t$. \emph{Norm constraint}: after every step all parameters are rescaled so that the total norm
+equals $r$ times the initial norm (weight decay off).
+\paragraph{Metrics.} $t_\text{mem}$: first step with $\ge99\%$ train accuracy; $t_\text{grok}$: first step with
+$\ge95\%$ test accuracy; delay $=t_\text{grok}-t_\text{mem}$. Runs that never reach the threshold are reported as
+censored at the step budget. Mechanistic measures: share of the embedding energy per Fourier frequency; share of the
+centred logit table along $\cos/\sin(w_k(a+b))$ (logit concentration); restricted and excluded loss
+\citep{nanda2023progress}.
+\paragraph{Implementation.} \todo{ensemble-batched training: E models with stacked parameters, per-member optimiser
+hyper-parameters, members leave the batch once they converge; unit tests show equality with separately trained
+models and with torch.optim.AdamW. Hardware: Apple M3 (MPS/CPU); wall-clock.}
+
+\section{Results}
+\subsection{Reproducing grokking}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/e0_curves.pdf}
+\caption{Baseline, 5 seeds (median and range). Memorisation at 150 steps, grokking at 4.2k--10k steps; the weight
+norm peaks during memorisation and falls as the model groks; the embedding concentrates on 4--5 frequencies.}
+\label{fig:e0}
+\end{figure}
+\todo{E0 text + progress-measure figure.}
+\subsection{Weight decay and data (controlled experiment 1)}
+\todo{E1 phase diagram, delay vs. wd.}
+\subsection{Model size (controlled experiment 2)}
+\todo{E2.}
+\subsection{Do accelerators reach the same solution?}
+\todo{E4 tuning, E3 comparison table, mechanism table, frequency overlap, E6.}
+\subsection{Other operations}
+\todo{E5.}
+\subsection{Failure cases}
+\todo{normcon seeds stuck at 85\%; Grokfast $\alpha=0.99,\lambda=5$ collapse; post-grokking loss spikes in float32;
+small models that never grok.}
+
+\section{Discussion and limitations}
+\todo{}
+
+\section*{Team contributions}
+\todo{}
+\section*{Acknowledgements}
+Code was written with the help of Claude (Anthropic) as a coding assistant; all code was reviewed and tested by the
+authors. No external grokking code was used.
+
+\bibliographystyle{abbrvnat}
+\bibliography{refs}
+\end{document}

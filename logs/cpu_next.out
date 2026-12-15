@@ -1,0 +1,7 @@
+08:58:21 [E4b/grokfast_hi] start on cpu: [E4b/grokfast_hi] 12 members, task=add frac=0.3 d=128 L=1
+09:10:08 [E4b/grokfast_hi] step   1000  active  12      706s  train_acc [0.959,0.999]  test_acc [0.100,0.760]
+09:27:39 [E4b/grokfast_hi] step   2000  active  12     1757s  train_acc [0.954,1.000]  test_acc [0.740,1.000]
+09:47:05 [E4b/grokfast_hi] step   3000  active  12     2923s  train_acc [0.985,1.000]  test_acc [0.951,1.000]
+10:04:48 [E4b/grokfast_hi] step   4000  active  12     3986s  train_acc [0.979,1.000]  test_acc [0.953,1.000]
+10:10:56 [E4b/grokfast_hi] start on cpu: [E4b/grokfast_hi] 12 members, task=add frac=0.3 d=128 L=1
+10:28:29 [E4b/grokfast_hi] step   1000  active  12     1053s  train_acc [0.959,0.999]  test_acc [0.100,0.760]
