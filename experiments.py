@@ -110,6 +110,19 @@ def e3():
     return [("methods", g, ms)]
 
 
+def e3b():
+    """Norm constraint revisited with 5 seeds after the finer sweep E4c.
+
+    E4 picked r=0.8, which E4c shows lies at the edge of the region where the training set can be fitted
+    (one of two seeds underfits for r <= 0.8). On validation, E4 + E4c select r=0.85 (mean 500 steps to 95% val).
+    r=1.0 and 1.2 test the prediction that a larger constrained norm brings the delay back.
+    """
+    g = GroupCfg(task="add", frac=0.3, steps=40_000, patience=2000)
+    ms = [MemberCfg(f"normcon_r{fmt(r)}_wd0_s{s}", seed=s, wd=0.0, norm_ratio=r)
+          for r in [0.85, 1.0, 1.2] for s in SEEDS5]
+    return [("normcon5", g, ms)]
+
+
 def e5():
     """Transfer: the same methods on harder / different operations."""
     groups = []
@@ -120,4 +133,4 @@ def e5():
     return groups
 
 
-EXPERIMENTS = {"E0": e0, "E1": e1, "E2": e2, "E3": e3, "E4": e4, "E4b": e4b, "E4c": e4c, "E6": e6, "E5": e5}
+EXPERIMENTS = {"E0": e0, "E1": e1, "E2": e2, "E3": e3, "E3b": e3b, "E4": e4, "E4b": e4b, "E4c": e4c, "E6": e6, "E5": e5}

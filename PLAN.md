@@ -115,3 +115,16 @@ Cut order if short on time: E5 → 2-layer part of E2 → E4 grid size.
   E2 d128_L2, E4b, E4c, E5, E6 (partial E1/f0.2 and E4b dirs deleted). Resume: `caffeinate -is ./queue_next.sh > logs/next.out 2>&1`
   (≈ 8–10 h; E5 still uses the E4 choice — re-run `select_e4.py` after E4b/E4c and decide whether E3's Grokfast /
   normcon members need a re-run).
+- **Dec 15** E1 f0.2: only wd=3 groks (3/3, 26–37k), wd=1 1/3, wd ≤ 0.3 none within 40k. E1 f0.3: median t_grok
+  wd 0.3 → 17.5k, 1 → 6.3k, 3 → 1.75k (≈ ∝ 1/wd); wd 0.1 1/3; wd 0 none.
+- **E4b done (8k budget)**: λ=10/20 at most ~8% faster than λ=5 (best α=0.9 λ=10: 1.63k vs 1.78k) but val acc oscillates
+  down to ~0.90 after grokking → speed-up saturates at λ≈5. `select_e4.py` now selects from E4 only by default
+  (extensions = robustness check; `--with-ext` to include). E3 choice unchanged.
+- **E4c done**: r ≤ 0.8 → one of two seeds cannot fit the training set (underfit, train acc 0.48–0.88) — this is
+  also what the 2 failing E3 normcon seeds were; r = 0.85–1.0 → both seeds generalise at 300–1050 steps (no delay);
+  r = 1.2 → memorise at 200 steps, then grok late (18k) or not at all → the delay comes back at large norm (Omnigrok's
+  picture: too small = underfit, right = immediate generalisation, too large = memorise + delay).
+  E4's r=0.8 sat at the edge of the feasible region (coarse grid). **E3b** (CPU): r ∈ {0.85 (val-selected from
+  E4+E4c), 1.0, 1.2} × 5 seeds.
+- E1 f0.4: median t_grok wd 0.1/0.3/1/3 = 20.3k/6.6k/1.35k/450; f0.5: 5.95k/1.75k/500/300, wd0 partial
+  generalisation (test 68–81%).

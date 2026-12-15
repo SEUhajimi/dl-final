@@ -216,27 +216,35 @@ def fig_e1():
             G[i, j] = np.mean([r["t_grok"] is not None for r in sel])
             ds = [r["t_grok"] - r["t_mem"] for r in sel if r["t_grok"] and r["t_mem"]]
             D[i, j] = np.median(ds) if ds else np.nan
-    fig, axs = plt.subplots(1, 3, figsize=(13, 3))
+    fig, axs = plt.subplots(1, 3, figsize=(14, 3.1), gridspec_kw={"wspace": 0.45})
     im = axs[0].imshow(np.log10(T), cmap="viridis_r", aspect="auto", origin="lower")
     for i in range(len(wds)):
         for j in range(len(fracs)):
-            txt = f">{cap // 1000}k" if G[i, j] == 0 else f"{T[i, j] / 1000:.1f}k" + ("" if G[i, j] == 1 else f"\n({G[i, j]:.0%})")
+            med = f">{cap // 1000}k" if T[i, j] > cap else f"{T[i, j] / 1000:.1f}k"
+            txt = med + ("" if G[i, j] in (0, 1) else f"\n({G[i, j]:.0%} grokked)")
             axs[0].text(j, i, txt, ha="center", va="center", fontsize=6.5, color="w")
     axs[0].set_xticks(range(len(fracs)), [f"{f:g}" for f in fracs]); axs[0].set_xlabel("training fraction")
     axs[0].set_yticks(range(len(wds)), [f"{w:g}" for w in wds]); axs[0].set_ylabel("weight decay")
     axs[0].set_title("median steps to 95% test acc (% seeds grokked)")
-    fig.colorbar(im, ax=axs[0], label="log10 steps")
+    fig.colorbar(im, ax=axs[0], label="log10 steps", fraction=0.05, pad=0.03)
+    print("log-log slope of delay vs wd (grokked runs, wd > 0):")
     for j, f in enumerate(fracs):
         c = plt.cm.viridis(j / max(1, len(fracs) - 1))
-        xs = [(wd, r["t_grok"] - r["t_mem"]) for r in rs if r["group"]["frac"] == f and r["t_grok"] and r["t_mem"]
-              for wd in [r["member"]["wd"]] if wd > 0]
-        if xs:
-            x, y = np.array(xs).T
-            axs[1].scatter(x * (1 + 0.04 * (j - 2)), y, color=c, s=10, label=f"f={f:g}")
-    w = np.array([0.1, 3.0])
-    axs[1].plot(w, 7000 / w, "k--", lw=0.8, label="∝ 1/wd")
+        xs = [(r["member"]["wd"], r["t_grok"] - r["t_mem"]) for r in rs
+              if r["group"]["frac"] == f and r["t_grok"] and r["t_mem"] and r["member"]["wd"] > 0]
+        if not xs:
+            continue
+        x, y = np.array(xs, dtype=float).T
+        y = np.maximum(y, 25)  # delay can be 0 when grokking happens at the same eval as memorising
+        axs[1].scatter(x * (1 + 0.04 * (j - 2)), y, color=c, s=10)
+        if len(set(x)) >= 2:
+            k, b = np.polyfit(np.log10(x), np.log10(y), 1)
+            xx = np.array([x.min(), x.max()])
+            axs[1].plot(xx, 10 ** (b + k * np.log10(xx)), color=c, lw=1, label=f"f={f:g}: slope {k:.2f}")
+            print(f"  f={f:g}: slope {k:.2f} ({len(x)} runs)")
     axs[1].set_xscale("log"); axs[1].set_yscale("log"); axs[1].set_xlabel("weight decay")
-    axs[1].set_ylabel("delay  t_grok − t_mem"); axs[1].legend(frameon=False, fontsize=6)
+    axs[1].set_ylabel("delay  t_grok - t_mem (steps)"); axs[1].legend(frameon=False, fontsize=6)
+    axs[1].set_title("delay vs weight decay (slope -1 = ∝ 1/wd)")
     for j, f in enumerate(fracs):
         c = plt.cm.viridis(j / max(1, len(fracs) - 1))
         sel = [r for r in rs if r["group"]["frac"] == f and r["member"]["wd"] == 1.0]

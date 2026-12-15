@@ -4,3 +4,4 @@ __pycache__/
 runs/**/ckpt/
 .DS_Store
 .ipynb_checkpoints/
+STATUS.md

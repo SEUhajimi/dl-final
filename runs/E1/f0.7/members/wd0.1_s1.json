@@ -1,0 +1,53 @@
+{
+ "member": {
+  "name": "wd0.1_s1",
+  "seed": 1,
+  "data_seed": null,
+  "lr": 0.001,
+  "wd": 0.1,
+  "gf_alpha": 0.98,
+  "gf_lamb": 0.0,
+  "norm_ratio": 0.0
+ },
+ "group": {
+  "task": "add",
+  "frac": 0.7,
+  "model": {
+   "p": 113,
+   "d_model": 128,
+   "n_heads": 4,
+   "d_mlp": 512,
+   "n_layers": 1,
+   "n_ctx": 3
+  },
+  "steps": 40000,
+  "eval_every": 50,
+  "fourier_every": 250,
+  "patience": 1000,
+  "ckpt_every": 0,
+  "betas": [
+   0.9,
+   0.98
+  ],
+  "warmup": 10
+ },
+ "stop_reason": "converged",
+ "last_step": 5550,
+ "t_mem": 150,
+ "t_grok_val": 2900,
+ "t_grok": 2650,
+ "t_grok99": 4100,
+ "final": {
+  "train_loss": 1.5194929801509716e-05,
+  "train_acc": 1.0,
+  "val_loss": 0.010959338396787643,
+  "val_acc": 0.9953002333641052,
+  "test_loss": 0.017110900953412056,
+  "test_acc": 0.9911273717880249,
+  "wnorm": 54.68914794921875,
+  "emb_norm": 20.912372589111328
+ },
+ "wall_seconds": 1600.1858129501343,
+ "device": "mps",
+ "torch_version": "2.15.0"
+}

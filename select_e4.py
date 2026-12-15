@@ -12,12 +12,16 @@ import numpy as np
 from grok.results import censored, load_members
 
 
-def main():
+def main(with_ext=False):
+    """with_ext: also select from the grid extensions E4b / E4c (default: E4 only; the extensions are
+    reported as a robustness check: larger Grokfast lambda is <= 8% faster but unstable after grokking)."""
     rs = load_members("runs/E4")
-    if Path("runs/E4b").exists():  # optional grid extension (larger Grokfast lambda)
-        rs += load_members("runs/E4b")
-    if Path("runs/E4c").exists():  # optional grid extension (norm-constraint ratio)
-        rs += load_members("runs/E4c")
+    for ext in ("E4b", "E4c"):
+        if Path(f"runs/{ext}").exists():
+            if with_ext:
+                rs += load_members(f"runs/{ext}")
+            else:
+                print(f"({ext} present; not used for selection -- run with --with-ext to include it)")
     table = defaultdict(list)
     for r in rs:
         key = r["name"].rsplit("_s", 1)[0]
@@ -30,11 +34,12 @@ def main():
     best_nc = next(k for _, _, k, _ in rows if k.startswith("nc_"))
     a, l = best_gf[len("gf_a"):].split("_l")
     choice = dict(gf_alpha=float(a), gf_lamb=float(l), norm_ratio=float(best_nc[len("nc_r"):]),
-                  selected_from="runs/E4 + runs/E4b (validation accuracy only)", gf_key=best_gf, nc_key=best_nc)
+                  selected_from=("runs/E4 + extensions" if with_ext else "runs/E4") + " (validation accuracy only)", gf_key=best_gf, nc_key=best_nc)
     Path("configs").mkdir(exist_ok=True)
     Path("configs/e3_choice.json").write_text(json.dumps(choice, indent=1))
     print("->", choice)
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(with_ext="--with-ext" in sys.argv)
