@@ -1,0 +1,13 @@
+15:58:02 [E2/d128_L2] start on mps: [E2/d128_L2] 3 members, task=add frac=0.3 d=128 L=2
+16:00:35 [E2/d128_L2] step   1000  active   3      153s  train_acc [1.000,1.000]  test_acc [0.055,0.075]
+16:03:03 [E2/d128_L2] step   2000  active   3      301s  train_acc [1.000,1.000]  test_acc [0.099,0.114]
+16:05:31 [E2/d128_L2] step   3000  active   3      449s  train_acc [1.000,1.000]  test_acc [0.139,0.158]
+16:07:59 [E2/d128_L2] step   4000  active   3      597s  train_acc [1.000,1.000]  test_acc [0.175,0.258]
+16:10:27 [E2/d128_L2] step   5000  active   3      745s  train_acc [1.000,1.000]  test_acc [0.220,0.689]
+16:12:57 [E2/d128_L2] step   6000  active   3      895s  train_acc [1.000,1.000]  test_acc [0.281,0.990]
+16:15:33 [E2/d128_L2] step   7000  active   3     1051s  train_acc [1.000,1.000]  test_acc [0.751,1.000]
+16:16:11 [E2/d128_L2] step   7250  active   3     1089s  train_acc [1.000,1.000]  test_acc [0.929,1.000]  finished ['s2']
+16:17:19 [E2/d128_L2] step   7850  active   2     1157s  train_acc [1.000,1.000]  test_acc [0.997,1.000]  finished ['s0']
+16:17:31 [E2/d128_L2] step   8000  active   1     1169s  train_acc [1.000,1.000]  test_acc [1.000,1.000]
+16:18:19 [E2/d128_L2] step   8650  active   1     1217s  train_acc [0.999,0.999]  test_acc [0.998,0.998]  finished ['s1']
+16:18:19 [E2/d128_L2] done

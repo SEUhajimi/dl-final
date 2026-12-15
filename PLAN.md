@@ -128,3 +128,9 @@ Cut order if short on time: E5 → 2-layer part of E2 → E4 grid size.
   E4+E4c), 1.0, 1.2} × 5 seeds.
 - E1 f0.4: median t_grok wd 0.1/0.3/1/3 = 20.3k/6.6k/1.35k/450; f0.5: 5.95k/1.75k/500/300, wd0 partial
   generalisation (test 68–81%).
+- **E2 done**: d128 2-layer memorises faster (100 steps) but groks at 5.4–7.5k ≈ 1-layer → width, not depth, sets the delay.
+- **E6 done** (4 init seeds × 4 data seeds, all grok): Jaccard of top-5 logit frequencies — same init & data but
+  different hardware (E0 MPS vs E2 CPU, seeds 0–2) 0.70; same init+data, Grokfast vs AdamW (E3) 0.44–0.47; same init
+  only 0.10; same data only 0.13; neither 0.04 (chance 0.05). → key frequencies are fixed by the *combination* of
+  init and data, not by either alone (refines the "grokking ticket" view).
+- E3b moved to MPS after E5 (CPU: 13 min / 1k steps).

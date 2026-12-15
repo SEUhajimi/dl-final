@@ -81,3 +81,29 @@ def overlap(exp="E3", ref="adamw_wd1"):
         res[m] = js
         print(f"  {m:14s} {np.round(js, 2)} mean {np.mean(js):.2f}")
     return res
+
+
+def init_vs_data(exp="E6", group="init_x_data"):
+    """Pairwise Jaccard of top-5 logit frequencies, split by shared init seed / shared data seed."""
+    out = json.loads(Path(f"runs/{exp}/mechanism.json").read_text())
+    import re
+    items = []
+    for o in out:
+        i, d = map(int, re.match(r"i(\d+)_d(\d+)", o["name"]).groups())
+        items.append((i, d, set(o["logit_top_freqs"]), o["test_acc"]))
+    cats = defaultdict(list)
+    for a in range(len(items)):
+        for b in range(a + 1, len(items)):
+            (i1, d1, s1, _), (i2, d2, s2, _) = items[a], items[b]
+            key = ("same init" if i1 == i2 else "diff init") + ", " + ("same data" if d1 == d2 else "diff data")
+            cats[key].append(len(s1 & s2) / len(s1 | s2))
+    print(f"{exp}: Jaccard of top-5 logit frequencies between pairs of runs (chance ~0.05)")
+    res = {}
+    for k in ("same init, diff data", "diff init, same data", "diff init, diff data"):
+        v = np.array(cats[k])
+        res[k] = v.tolist()
+        print(f"  {k:22s} mean {v.mean():.2f} ± {v.std(ddof=1) / np.sqrt(len(v)):.2f} (SE)  n={len(v)}")
+    Path(f"runs/{exp}/init_vs_data.json").write_text(json.dumps(res))
+    for i, d, s, acc in items:
+        print(f"  i{i} d{d}: {sorted(s)} acc {acc:.3f}")
+    return res
