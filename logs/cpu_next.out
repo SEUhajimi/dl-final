@@ -44,3 +44,11 @@
 15:19:45 [E4c/normcon_fine] done
 15:21:19 [E3b/normcon5] start on cpu: [E3b/normcon5] 15 members, task=add frac=0.3 d=128 L=1
 15:42:29 [E3b/normcon5] step   1000  active  15     1269s  train_acc [1.000,1.000]  test_acc [0.540,1.000]
+16:03:31 [E3b/normcon5] step   2000  active  15     2532s  train_acc [1.000,1.000]  test_acc [0.597,1.000]
+16:10:07 [E3b/normcon5] step   2300  active  15     2927s  train_acc [1.000,1.000]  test_acc [0.611,1.000]  finished ['normcon_r0.85_wd0_s0']
+16:14:17 [E3b/normcon5] step   2500  active  14     3177s  train_acc [0.999,1.000]  test_acc [0.612,1.000]  finished ['normcon_r0.85_wd0_s2', 'normcon_r0.85_wd0_s4']
+16:16:04 [E3b/normcon5] step   2600  active  12     3285s  train_acc [1.000,1.000]  test_acc [0.604,1.000]  finished ['normcon_r1_wd0_s2']
+16:16:43 [E3b/normcon5] step   2650  active  11     3323s  train_acc [0.965,1.000]  test_acc [0.598,1.000]  finished ['normcon_r0.85_wd0_s3']
+16:17:58 [E3b/normcon5] step   2800  active  10     3399s  train_acc [1.000,1.000]  test_acc [0.623,1.000]  finished ['normcon_r0.85_wd0_s1']
+16:20:16 [E3b/normcon5] step   3000  active   9     3536s  train_acc [1.000,1.000]  test_acc [0.635,1.000]
+16:28:41 [E3b/normcon5] step   3650  active   9     4042s  train_acc [1.000,1.000]  test_acc [0.626,1.000]  finished ['normcon_r1_wd0_s3']
