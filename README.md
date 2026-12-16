@@ -1,6 +1,6 @@
 # Grokking: what sets the delay, and do accelerators work the same way?
 
-NYU Deep Learning, Fall 2026 — Project 3. Report: `report/report.pdf` (to be added).
+NYU Deep Learning, Fall 2026 — Project 3. Report: `report/report.pdf` (source `report/report.tex`, build with `tectonic report.tex`).
 
 **Question.** Small transformers trained on modular addition first memorise the training set and only much
 later generalise ("grokking"). We measure how the length of this delay depends on weight decay, the amount of
@@ -26,27 +26,25 @@ python tests/test_ensemble.py
 Runs on CUDA, Apple MPS or CPU (`--device`); the device is picked automatically (cuda > mps > cpu) and stored in
 every member's summary json (runs before Dec 15 do not record it: E0, E3, E4 ran on Apple MPS, E2 1-layer on CPU).
 
-## Remaining runs (resume point)
-Status on Dec 14: E0, E2 (1-layer widths), E3, E4 finished and committed under `runs/`.
-Still to run (any OS, one command; finished groups are skipped, so it can be interrupted and restarted):
-```bash
-python run.py E4b E4c E1 E2 E6 E5
-```
-Then `python select_e4.py` (re-selects Grokfast / norm-constraint settings including E4b/E4c), commit `runs/`
-(the `.pt` weights are ignored by git) and `configs/`, and push. On Windows keep the PC from sleeping while it runs.
+## Status
+All experiments are finished and their results are committed under `runs/` (summaries `.json`, learning curves
+`.npz`; final weights `.pt` only for E0, E3; the others are git-ignored). `python tools/status.py` prints a table.
+E0, E1, E3, E3b, E4, E5, E6 and E2 (2-layer) ran on Apple MPS; E2 (1-layer widths), E4b, E4c on CPU.
 
 ## Reproducing the experiments
-| command | what | time on Apple M3 (MPS) |
+| command | what | time on Apple M3 |
 |---|---|---|
-| `python run.py E0` | baseline reproduction, 5 seeds | ~30 min |
-| `python run.py E4 && python select_e4.py` | tune Grokfast / norm constraint on validation → `configs/e3_choice.json` | TBD |
-| `python run.py E1` | weight decay × training fraction | TBD |
-| `python run.py E2` | model width / depth | TBD |
-| `python run.py E3` | method comparison, 5 seeds | TBD |
-| `python run.py E5` | other operations | TBD |
-| `python run.py E6` | init seed × data-split seed: what fixes the key frequencies | TBD |
-| `python analysis_mechanism.py` | logit Fourier concentration, restricted/excluded loss, frequency overlap (needs E3 `.pt`) | ~1 min |
-| `python make_figures.py E0 E1 ...` | figures → `figures/` | seconds |
+| `python run.py E0` | baseline reproduction, 5 seeds, checkpoints every 1k steps | 40 min (MPS) |
+| `python run.py E4 && python select_e4.py` | tune Grokfast / norm constraint on validation → `configs/e3_choice.json` | 1.9 h (MPS) |
+| `python run.py E4b E4c` | grid extensions (larger Grokfast λ; finer norm ratios) | 5.2 h (CPU) |
+| `python run.py E1` | weight decay × training fraction (75 runs) | 7.0 h (MPS) |
+| `python run.py E2` | model width / depth | 3.1 h (mostly CPU) |
+| `python run.py E3` | method comparison, 5 seeds | 2.3 h (MPS) |
+| `python run.py E3b` | norm constraint r ∈ {0.85, 1.0, 1.2}, 5 seeds | 1.0 h (MPS) |
+| `python run.py E5` | subtraction and a²+ab+b² | 4.1 h (MPS) |
+| `python run.py E6` | init seed × data-split seed: what fixes the key frequencies | 31 min (MPS) |
+| `python analysis_mechanism.py` | logit Fourier concentration, restricted/excluded loss, frequency overlap (needs `.pt`) | ~1 min |
+| `python make_figures.py E0 E0_progress E1 E2 E3 E4 mech` | all figures → `figures/` | ~1 min |
 
 Every group of runs writes `runs/<EXP>/<group>/members/<name>.{json,npz}` (summary + full learning curves);
 finished groups are skipped when a command is re-run. Model weights (`*.pt`) are not committed.

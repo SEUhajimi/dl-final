@@ -1,0 +1,53 @@
+{
+ "member": {
+  "name": "normcon_r0.85_wd0_s2",
+  "seed": 2,
+  "data_seed": null,
+  "lr": 0.001,
+  "wd": 0.0,
+  "gf_alpha": 0.98,
+  "gf_lamb": 0.0,
+  "norm_ratio": 0.85
+ },
+ "group": {
+  "task": "add",
+  "frac": 0.3,
+  "model": {
+   "p": 113,
+   "d_model": 128,
+   "n_heads": 4,
+   "d_mlp": 512,
+   "n_layers": 1,
+   "n_ctx": 3
+  },
+  "steps": 40000,
+  "eval_every": 50,
+  "fourier_every": 250,
+  "patience": 2000,
+  "ckpt_every": 0,
+  "betas": [
+   0.9,
+   0.98
+  ],
+  "warmup": 10
+ },
+ "stop_reason": "converged",
+ "last_step": 3850,
+ "t_mem": 450,
+ "t_grok_val": 450,
+ "t_grok": 450,
+ "t_grok99": 500,
+ "final": {
+  "train_loss": 4.119892338394493e-08,
+  "train_acc": 1.0,
+  "val_loss": 3.5524627151062305e-07,
+  "val_acc": 1.0,
+  "test_loss": 4.07923806733379e-07,
+  "test_acc": 1.0,
+  "wnorm": 35.853233337402344,
+  "emb_norm": 12.577398300170898
+ },
+ "wall_seconds": 645.4811789989471,
+ "device": "mps",
+ "torch_version": "2.15.0"
+}

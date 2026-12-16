@@ -8,7 +8,7 @@
 \captionsetup{font=small}
 
 \title{What Sets the Grokking Delay, and Do Accelerators Work the Same Way?}
-\author{TODO team member names \\ \small Code: TODO GitHub URL}
+\author{TODO team member names \\ \small Code: \url{https://github.com/SEUhajimi/dl-final}}
 \date{NYU Deep Learning, Fall 2026 --- Project 3}
 
 \begin{document}
@@ -152,8 +152,10 @@ we extended it: $\lambda=10,20$ is at most 8\% faster but validation accuracy th
 after grokking, so the speed-up saturates at $\lambda\approx5$. For the norm constraint, $r\le0.6$ cannot fit the
 training set at all; a finer sweep shows three regimes: $r\le0.8$ underfits on some seeds, $r=0.85$--$1.0$ generalises
 \emph{at the same time} as it memorises (300--1050 steps), and $r=1.2$ memorises at 200 steps and then groks late
-(18k steps) or not at all---the delay returns when the constrained norm is too large. \todo{E3b: 5-seed result for
-$r\in\{0.85,1.0,1.2\}$.}
+(18k steps) or not at all---the delay returns when the constrained norm is too large. With 5 seeds each
+(Table~\ref{tab:e3}), the validation-selected $r=0.85$ groks on every seed at 300--750 steps (delay $\le$150 steps),
+$r=1.0$ at 450--900, and $r=1.2$ memorises at 200 steps but groks only after 1.95k--29.9k steps (median 7.45k, as
+slow as AdamW): the delay grows monotonically with the constrained norm.
 
 \paragraph{Speed.} Table~\ref{tab:e3} and Fig.~\ref{fig:e3} compare the methods with 5 seeds. Grokfast with weight
 decay groks at 1.25--2.1k steps, about $4\times$ faster than AdamW (4.0--9.4k), far from the $50\times$ reported by
@@ -172,9 +174,12 @@ AdamW, wd $=1$ (baseline) & 5/5 & 4.0k--9.4k & 38 & 5--9 & 0.81\\
 Grokfast, wd $=1$ & 5/5 & 1.25k--2.1k & 37 & 6--8 & 0.89\\
 Grokfast, wd $=0$ & 4/5 & 18k--25k & 100--200 & 34--46 & 0.63--0.79\\
 Norm constraint $r=0.8$, wd $=0$ & 3/5 & 350--400 & 34 & 4--5 & 0.95\\
+Norm constraint $r=0.85$, wd $=0$ & 5/5 & 300--750 & 36 & 3--6 & 0.92\\
+Norm constraint $r=1.2$, wd $=0$ & 5/5 & 1.95k--29.9k & 51 & 12 & 0.29\\
 \bottomrule
 \end{tabular}
-\caption{Method comparison (5 seeds; ranges over seeds, means for norm and logit share).}
+\caption{Method comparison (5 seeds; ranges over seeds, means for norm, embedding frequencies of $r=1.2$ and logit
+share). $r=0.8$ was selected on the original grid, $r=0.85$ on the extended one.}
 \label{tab:e3}
 \end{table}
 
@@ -224,7 +229,7 @@ even fit the training set, showing that the right norm is task-dependent and mus
 
 \subsection{Failure cases and limitations}
 \emph{Norm constraint.} Its sweet spot is narrow and task-dependent: too small a norm underfits (2/5 seeds at
-$r=0.8$ on addition, all seeds on $a^2+ab+b^2$), too large a norm restores the delay ($r=1.2$).
+$r=0.8$ on addition, all seeds on $a^2+ab+b^2$), too large a norm restores the delay ($r=1.2$, 5/5 seeds).
 \emph{Grokfast.} Aggressive settings ($\alpha=0.99,\lambda=5$; $\lambda\ge10$) reach high accuracy quickly but then
 oscillate or collapse, and without weight decay the weights grow without bound (norm 100--250).
 \emph{Numerics.} After grokking the training loss reaches $10^{-7}$ and both losses spike repeatedly in float32
