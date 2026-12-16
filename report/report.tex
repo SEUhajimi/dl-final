@@ -79,7 +79,7 @@ ensemble dimension, so $E$ independent models (own seed, data split, lr, wd, Gro
 one batched forward/backward pass; members leave the batch when they converge. Unit tests check that the vectorised
 forward pass equals an independently written transformer, that our per-member AdamW equals
 \texttt{torch.optim.AdamW}, and that a member trained inside an ensemble equals the same model trained alone.
-All experiments ran on one Apple M3 laptop (MPS and CPU, $\approx$21 hours in total, $\approx$9\,ms per model-step).
+All experiments ran on one Apple M3 laptop (MPS and CPU, $\approx$26 hours in total, $\approx$9\,ms per model-step).
 
 \section{Results}
 \subsection{Reproducing grokking}
@@ -258,8 +258,10 @@ weight decay learns a different algorithm.
 \section*{Team contributions}
 \todo{}
 \section*{Acknowledgements}
-Code was written with the help of Claude (Anthropic) as a coding assistant; all code was reviewed and tested by the
-authors. No external grokking code was used.
+We used Claude (Anthropic), an LLM coding assistant, to write the code, run the experiments and draft this report
+under our direction; we reviewed the code, the results and the text, and take responsibility for them. Correctness
+of the core components is checked by unit tests against independent references (\texttt{tests/}). No external
+grokking code was used; the baseline follows the setup described by \citet{nanda2023progress}.
 
 \bibliographystyle{abbrvnat}
 \bibliography{refs}
