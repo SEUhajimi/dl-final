@@ -6,6 +6,8 @@
 \hypersetup{colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \captionsetup{font=small}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}
 
 \title{What Sets the Grokking Delay, and Do Accelerators Work the Same Way?}
 \author{TODO team member names \\ \small Code: \url{https://github.com/SEUhajimi/dl-final}}
@@ -43,6 +45,13 @@ weight-decay $\times$ data grid and over model sizes (controlled experiments); (
 weight decay, Grokfast \citep{lee2024grokfast} and an Omnigrok-style norm constraint \citep{liu2023omnigrok} at
 validation-tuned hyper-parameters with 5 seeds; and (4) inspect the final networks mechanistically: weight norm,
 Fourier sparsity of embeddings and logits, restricted/excluded loss, and which frequencies are used.
+
+\paragraph{Summary of findings.} The delay is close to proportional to $1/$wd and shrinks with more data and wider
+models. Grokfast gives a $4$--$5\times$ speed-up that saturates beyond $\lambda\approx5$; with weight decay it reaches
+the same final network as AdamW. A norm constraint at the right norm removes the delay, but the right norm is narrow
+and task-dependent. Without weight decay Grokfast still forms the Fourier circuit but leaves the memorising
+components in place, which separates circuit formation from cleanup. The frequencies a network uses are set jointly
+by its initialisation and its data split.
 
 \section{Related work}
 Grokking was reported by \citet{power2022grokking}. \citet{nanda2023progress} reverse-engineered the modular-addition
@@ -134,16 +143,17 @@ width rather than depth controls the delay in this task. Over-parameterisation t
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{../figures/e3_methods.pdf}
-\caption{Method comparison, 5 seeds each, Grokfast and norm constraint at validation-selected settings. Left:
-$t_\text{grok}$ (dotted: budget). Right: number of frequencies holding 90\% of the embedding energy at the end.}
+\caption{Method comparison, 5 seeds each. Grokfast at the validation-selected $\alpha=0.9,\lambda=5$; norm
+constraint at $r=0.8$ (original grid), $r=0.85$ (extended grid) and $r=1.0,1.2$. Left: $t_\text{grok}$ (bar:
+median; dotted: budget). Right: number of frequencies holding 90\% of the embedding energy at the end.}
 \label{fig:e3}
 \end{figure}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{../figures/mechanism.pdf}
-\caption{Mechanism of the final networks. Left: share of the centred logit energy on the top-5 frequencies (E3 runs).
+\caption{Mechanism of the final networks. Left: share of the centred logit energy on the top-5 frequencies (runs of Fig.~\ref{fig:e3}).
 Middle: embedding sparsity vs.\ final weight norm. Right: overlap of the top-5 logit frequencies between pairs of
-runs, by what the two runs share (mean $\pm$ s.e.; ``both'' = same initialisation and data split).}
+runs, by what the two runs share (mean $\pm$ s.e.; ``both'' = same initialisation and data split; GF = Grokfast).}
 \label{fig:mech}
 \end{figure}
 \paragraph{Tuning (validation only).} On a $4\times4$ grid Grokfast is fastest at $\alpha=0.9$, $\lambda=5$
@@ -169,17 +179,19 @@ seeds and underfits on the other two.
 \toprule
 method & grokked & $t_\text{grok}$ (steps) & final norm & emb.\ freqs (90\%) & logit top-5 share\\
 \midrule
-AdamW, wd $=0$ & 0/5 & $>$40k & 92 & 48 & 0.01\\
+AdamW, wd $=0$ & 0/5 & $>$40k & 92 & 47--49 & 0.01\\
 AdamW, wd $=1$ (baseline) & 5/5 & 4.0k--9.4k & 38 & 5--9 & 0.81\\
 Grokfast, wd $=1$ & 5/5 & 1.25k--2.1k & 37 & 6--8 & 0.89\\
-Grokfast, wd $=0$ & 4/5 & 18k--25k & 100--200 & 34--46 & 0.63--0.79\\
-Norm constraint $r=0.8$, wd $=0$ & 3/5 & 350--400 & 34 & 4--5 & 0.95\\
-Norm constraint $r=0.85$, wd $=0$ & 5/5 & 300--750 & 36 & 3--6 & 0.92\\
-Norm constraint $r=1.2$, wd $=0$ & 5/5 & 1.95k--29.9k & 51 & 12 & 0.29\\
+Grokfast, wd $=0$ & 4/5 & 18k--25k & 170 & 34--46 & 0.63\\
+Norm constraint $r=0.8$ & 3/5 & 350--400 & 34 & 3--5 & 0.95\\
+Norm constraint $r=0.85$ & 5/5 & 300--750 & 36 & 3--6 & 0.92\\
+Norm constraint $r=1.0$ & 5/5 & 450--900 & 42 & 4--30 & 0.77\\
+Norm constraint $r=1.2$ & 5/5 & 1.95k--29.9k & 51 & 8--24 & 0.29\\
 \bottomrule
 \end{tabular}
-\caption{Method comparison (5 seeds; ranges over seeds, means for norm, embedding frequencies of $r=1.2$ and logit
-share). $r=0.8$ was selected on the original grid, $r=0.85$ on the extended one.}
+\caption{Method comparison, 5 seeds per row. $t_\text{grok}$ and embedding frequencies: range over seeds (grokked
+seeds only for $t_\text{grok}$); final norm and logit top-5 share: mean over seeds. The norm constraint uses wd $=0$;
+$r=0.8$ was selected on the original grid, $r=0.85$ on the extended one.}
 \label{tab:e3}
 \end{table}
 
@@ -187,10 +199,12 @@ share). $r=0.8$ was selected on the original grid, $r=0.85$ on the extended one.
 6--8 key frequencies, logit concentration 0.89 (Table~\ref{tab:e3}, Fig.~\ref{fig:mech}). Grokfast \emph{without}
 weight decay is the informative case: 4/5 seeds generalise (18--25k steps) while the weight norm grows to 100--200 and
 the embedding spectrum stays dense (34--46 frequencies), which at first sight suggests a different solution. The
-logits show otherwise: 63--79\% of their energy lies on five frequencies and the restricted loss is $\approx0$, so
+logits show otherwise: on the grokked seeds 63--79\% of their energy lies on five frequencies and the restricted loss is $\approx0$, so
 the network computes the same Fourier algorithm, but the excluded loss on the training set is $\sim10^4$: the large
 memorising components were never removed. Weight decay is therefore needed for the \emph{cleanup} phase, not for
-forming the circuit, and Grokfast accelerates circuit formation.
+forming the circuit, and Grokfast accelerates circuit formation. The norm constraint at $r=1.0$ shows the same
+pattern: four of five seeds generalise with a dense embedding (26--30 frequencies) because the fixed norm leaves
+no pressure to remove the extra components, while their logits remain concentrated (0.77 on average).
 
 \paragraph{Which frequencies?} For the same seed, the top-5 logit frequencies of different methods overlap far above
 chance (Jaccard 0.44--0.47 for Grokfast vs.\ AdamW; chance 0.05); seed 0 uses $\{7,10,15,42,43\}$ under both AdamW
