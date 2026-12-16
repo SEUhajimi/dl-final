@@ -15,75 +15,240 @@
 \maketitle
 
 \begin{abstract}
-Small transformers trained on modular addition memorise their training set within a few hundred steps but generalise
-only thousands of steps later (``grokking''). We reproduce this at small scale and ask what sets the length of the
-delay and whether two published accelerators---Grokfast gradient filtering and a weight-norm constraint---shorten it
-by reaching the same solution faster. Training many independent models in one vectorised ensemble lets us use 3--5
-seeds for every configuration. \todo{summary of findings: wd/data phase diagram; Grokfast $\approx4\times$ (not
-$50\times$); norm constraint removes the delay but fails on some seeds; without weight decay Grokfast still builds the
-Fourier circuit but never cleans up memorisation; the key frequencies are largely fixed by the seed.}
+Small transformers trained on modular addition memorise their training set within a few hundred steps but
+generalise only thousands of steps later (``grokking''). We reproduce this at small scale and ask what sets the
+length of the delay and whether two published accelerators---Grokfast gradient filtering and a weight-norm
+constraint---shorten it by reaching the same solution faster. Training many independent models in one vectorised
+ensemble lets us run 3--5 seeds for every configuration ($\approx$400 runs on a laptop). We find that (i) the delay
+scales almost exactly as $1/\text{weight decay}$ and shrinks steeply with the amount of training data and with model
+width; (ii) Grokfast is $\approx4\times$ faster in this setting, not the reported $50\times$, and its speed-up
+saturates; (iii) constraining the weight norm to the norm of the generalising solution removes the delay entirely,
+while a smaller norm underfits and a larger one brings the delay back; (iv) without weight decay, Grokfast still
+builds the same Fourier circuit, but never removes the memorising components---weight decay is needed for
+\emph{cleanup}, not for circuit formation; and (v) which Fourier frequencies a network ends up using is fixed by the
+\emph{combination} of initialisation and data split, and is preserved by Grokfast.
 \end{abstract}
 
 \section{Introduction}
-\todo{motivation: grokking as a lens on generalisation; research question; contributions list.}
+Grokking \citep{power2022grokking} is a clean laboratory for a central question of deep learning: why does a network
+that already fits its training data perfectly keep changing, and why does it eventually generalise? On modular
+arithmetic the answer is partly known: the network first finds a high-norm memorising solution and later a
+low-norm algorithmic one, a Fourier ``clock'' circuit \citep{nanda2023progress}, and weight decay is thought to drive
+the transition \citep{liu2023omnigrok,varma2023circuit}. Several methods claim to shorten the delay, but it is
+rarely checked whether they reach the \emph{same} solution faster or a different one.
+
+\paragraph{Research question.} \emph{What sets the length of the grokking delay, and do methods that shorten it all
+work the same way?} We (1) reproduce grokking and Nanda et al.'s progress measures; (2) measure the delay over a
+weight-decay $\times$ data grid and over model sizes (controlled experiments); (3) compare AdamW with and without
+weight decay, Grokfast \citep{lee2024grokfast} and an Omnigrok-style norm constraint \citep{liu2023omnigrok} at
+validation-tuned hyper-parameters with 5 seeds; and (4) inspect the final networks mechanistically: weight norm,
+Fourier sparsity of embeddings and logits, restricted/excluded loss, and which frequencies are used.
 
 \section{Related work}
 Grokking was reported by \citet{power2022grokking}. \citet{nanda2023progress} reverse-engineered the modular-addition
 network: it embeds inputs on a few ``key'' Fourier frequencies and computes $\cos(w(a+b-c))$ via trigonometric
-identities; their progress measures (restricted / excluded loss) show the circuit forms gradually during the plateau,
-followed by a ``cleanup'' phase driven by weight decay. \citet{liu2022effective} relate grokking to representation
-learning; \citet{liu2023omnigrok} attribute it to a mismatch between the initial weight norm and the norm of generalising
+identities; their progress measures show the circuit forms gradually during the plateau, followed by a ``cleanup''
+phase driven by weight decay. \citet{liu2022effective} relate grokking to representation learning;
+\citet{liu2023omnigrok} attribute it to a mismatch between the initial weight norm and the norm of generalising
 solutions and remove the delay by constraining the norm. \citet{varma2023circuit} explain it via circuit efficiency.
-\citet{lee2024grokfast} amplify the slow (low-frequency) component of the gradient and report up to $50\times$ faster
-grokking. \citet{thilak2022slingshot} and \citet{prieto2025edge} link late-training instabilities and grokking without
-weight decay to optimiser dynamics and floating-point softmax collapse. \citet{minegishi2023tickets} argue that a
-``grokking ticket'' sub-network, not the norm alone, explains delayed generalisation. \citet{zhong2023clock} show that
-different training choices yield different algorithms for modular addition.
+\citet{lee2024grokfast} amplify the slow component of the gradient and report up to $50\times$ faster grokking.
+\citet{thilak2022slingshot} and \citet{prieto2025edge} link late-training instabilities and grokking without weight
+decay to optimiser dynamics and floating-point softmax collapse. \citet{minegishi2023tickets} argue that a ``grokking
+ticket'' sub-network, not the norm alone, explains delayed generalisation. \citet{zhong2023clock} show that different
+training choices yield different algorithms for modular addition.
 
 \section{Method}
 \paragraph{Task and data.} $c=(a+b)\bmod p$ with $p=113$; inputs are the token sequences \texttt{a b =} and the
 model predicts $c$ at the last position. All $p^2=12{,}769$ pairs are split per seed into a training fraction $f$
-(default $0.3$) and the remaining pairs 50/50 into validation and test. Validation is used only to select method
-hyper-parameters; every reported number is on test.
+(default $0.3$); the remaining pairs are split 50/50 into validation and test. Validation is used only to select
+method hyper-parameters; every reported number is on test.
 \paragraph{Model and baseline.} One-layer transformer as in \citet{nanda2023progress}: $d_\text{model}=128$, 4 heads,
-ReLU MLP with $d_\text{mlp}=512$, learned positional embeddings, no LayerNorm ($\approx$227k parameters). Full-batch
-AdamW \citep{loshchilov2019adamw}, learning rate $10^{-3}$, $\beta=(0.9,0.98)$, weight decay $1$, 10-step warmup.
-\paragraph{Accelerators.} \emph{Grokfast-EMA}: $\bar g_t=\alpha\bar g_{t-1}+(1-\alpha)g_t$, the optimiser receives
-$g_t+\lambda\bar g_t$. \emph{Norm constraint}: after every step all parameters are rescaled so that the total norm
-equals $r$ times the initial norm (weight decay off).
+ReLU MLP with $d_\text{mlp}=512$, learned positional embeddings, no LayerNorm (226,688 parameters). Full-batch
+AdamW \citep{loshchilov2019adamw}, learning rate $10^{-3}$, $\beta=(0.9,0.98)$, weight decay (wd) $1$, 10-step warmup.
+\paragraph{Accelerators.} \emph{Grokfast-EMA}: $\bar g_t=\alpha\bar g_{t-1}+(1-\alpha)g_t$; the optimiser receives
+$g_t+\lambda\bar g_t$. \emph{Norm constraint}: weight decay off; after every step all parameters are rescaled so that
+the total norm equals $r$ times the initial norm. Both were tuned on validation (\S\ref{sec:methods}).
 \paragraph{Metrics.} $t_\text{mem}$: first step with $\ge99\%$ train accuracy; $t_\text{grok}$: first step with
-$\ge95\%$ test accuracy; delay $=t_\text{grok}-t_\text{mem}$. Runs that never reach the threshold are reported as
-censored at the step budget. Mechanistic measures: share of the embedding energy per Fourier frequency; share of the
-centred logit table along $\cos/\sin(w_k(a+b))$ (logit concentration); restricted and excluded loss
-\citep{nanda2023progress}.
-\paragraph{Implementation.} \todo{ensemble-batched training: E models with stacked parameters, per-member optimiser
-hyper-parameters, members leave the batch once they converge; unit tests show equality with separately trained
-models and with torch.optim.AdamW. Hardware: Apple M3 (MPS/CPU); wall-clock.}
+$\ge95\%$ test accuracy; delay $=t_\text{grok}-t_\text{mem}$ (evaluated every 50 steps). Runs that never reach a
+threshold are kept and reported as censored at the budget (40k steps). Members stop early once validation accuracy
+has stayed $\ge99\%$ for 1--2k steps. Mechanistic measures: share of the embedding energy per Fourier frequency;
+\emph{logit concentration}, the share of the class-centred logit table along $\cos/\sin(w_k(a+b))$ for the top-5
+frequencies; restricted and excluded loss \citep{nanda2023progress}.
+\paragraph{Implementation.} All code was written for this project in PyTorch. Every parameter carries a leading
+ensemble dimension, so $E$ independent models (own seed, data split, lr, wd, Grokfast and norm settings) train in
+one batched forward/backward pass; members leave the batch when they converge. Unit tests check that the vectorised
+forward pass equals an independently written transformer, that our per-member AdamW equals
+\texttt{torch.optim.AdamW}, and that a member trained inside an ensemble equals the same model trained alone.
+All experiments ran on one Apple M3 laptop (MPS and CPU, $\approx$21 hours in total, $\approx$9\,ms per model-step).
 
 \section{Results}
 \subsection{Reproducing grokking}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{../figures/e0_curves.pdf}
-\caption{Baseline, 5 seeds (median and range). Memorisation at 150 steps, grokking at 4.2k--10k steps; the weight
-norm peaks during memorisation and falls as the model groks; the embedding concentrates on 4--5 frequencies.}
+\includegraphics[width=\linewidth]{../figures/e0_curves.pdf}\\[2pt]
+\includegraphics[width=0.36\linewidth]{../figures/e0_progress.pdf}\hfill
+\includegraphics[width=0.62\linewidth]{../figures/e0_spectrum.pdf}
+\caption{Baseline, 5 seeds (median and range; vertical lines: $t_\text{grok}$ per seed). Top: memorisation at 150
+steps, grokking at 4.2k--10k steps; the weight norm grows during memorisation and falls while the model groks; the
+embedding concentrates on 4--5 frequencies. Bottom left: excluded loss rises and restricted loss falls before the
+test loss does. Bottom right: embedding spectrum of seed 0 at initialisation, after memorisation and at the end.}
 \label{fig:e0}
 \end{figure}
-\todo{E0 text + progress-measure figure.}
-\subsection{Weight decay and data (controlled experiment 1)}
-\todo{E1 phase diagram, delay vs. wd.}
-\subsection{Model size (controlled experiment 2)}
-\todo{E2.}
-\subsection{Do accelerators reach the same solution?}
-\todo{E4 tuning, E3 comparison table, mechanism table, frequency overlap, E6.}
-\subsection{Other operations}
-\todo{E5.}
-\subsection{Failure cases}
-\todo{normcon seeds stuck at 85\%; Grokfast $\alpha=0.99,\lambda=5$ collapse; post-grokking loss spikes in float32;
-small models that never grok.}
+All five baseline seeds memorise at 150 steps and grok at 4.2k, 6.4k, 7.5k, 8.5k and 10.0k steps (final test
+accuracy $\ge99.9\%$; Fig.~\ref{fig:e0}). The total weight norm rises from 42 to $\approx$60 while the training set is
+memorised and falls to $\approx$35 as the network groks. The final embeddings put 90\% of their energy on 4--5
+frequencies, against $\approx$50 at initialisation. Nanda et al.'s progress measures reproduce: the excluded loss
+starts rising and the restricted loss falling well before the test loss drops, so the circuit forms during the
+plateau and the sudden jump in test accuracy corresponds to the removal of the memorising components.
 
-\section{Discussion and limitations}
-\todo{}
+\subsection{Weight decay and training data (controlled experiment 1)}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/e1_phase.pdf}
+\caption{Weight decay $\times$ training fraction, 3 seeds each (75 runs). Left: median $t_\text{grok}$ (censored runs
+count as $>$40k). Middle: delay vs.\ wd with per-fraction log--log fits. Right: test accuracy at wd $=1$.}
+\label{fig:e1}
+\end{figure}
+Fig.~\ref{fig:e1} shows the delay over wd $\in\{0,0.1,0.3,1,3\}$ and $f\in\{0.2,0.3,0.4,0.5,0.7\}$. For $f\ge0.3$ the
+delay follows a power law in weight decay with log--log slopes of $-1.03$, $-1.28$, $-1.20$ and $-1.03$, i.e.\ the
+delay is close to proportional to $1/\text{wd}$---the time weight decay needs to shrink the weights, as the norm
+explanation predicts. More data shortens the delay steeply: at wd $=1$ the median $t_\text{grok}$ is 6.3k, 1.4k, 0.5k
+and 0.3k steps for $f=0.3,0.4,0.5,0.7$. Without weight decay no run groks for $f\le0.5$ (at $f=0.5$ test accuracy
+stalls at 68--81\%), but at $f=0.7$ two of three seeds grok at 6--8k steps, so weight decay is necessary only when
+data are scarce. At $f=0.2$ the scaling breaks down: only wd $=3$ groks reliably (26--37k steps) and the delay no
+longer depends on wd, suggesting that here data, not regularisation, is the bottleneck.
+
+\subsection{Model size (controlled experiment 2)}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{../figures/e2_size.pdf}
+\caption{Model width ($d_\text{mlp}=4d$) and depth at $f=0.3$, wd $=1$; 3 seeds each.}
+\label{fig:e2}
+\end{figure}
+Wider models memorise and grok faster (Fig.~\ref{fig:e2}): median $t_\text{grok}$ is 11.7k, 6.2k and 3.4k steps
+for $d=64,128,256$, while at $d=32$ memorisation alone takes $\approx$1.3k steps and two of three seeds do not grok
+within 40k steps. A second layer ($d=128$) speeds up memorisation (100 steps) but not grokking (5.4--7.5k steps), so
+width rather than depth controls the delay in this task. Over-parameterisation thus helps rather than hurts.
+
+\subsection{Do accelerators reach the same solution?}\label{sec:methods}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/e3_methods.pdf}
+\caption{Method comparison, 5 seeds each, Grokfast and norm constraint at validation-selected settings. Left:
+$t_\text{grok}$ (dotted: budget). Right: number of frequencies holding 90\% of the embedding energy at the end.}
+\label{fig:e3}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/mechanism.pdf}
+\caption{Mechanism of the final networks. Left: share of the centred logit energy on the top-5 frequencies (E3 runs).
+Middle: embedding sparsity vs.\ final weight norm. Right: overlap of the top-5 logit frequencies between pairs of
+runs, by what the two runs share (mean $\pm$ s.e.; ``both'' = same initialisation and data split).}
+\label{fig:mech}
+\end{figure}
+\paragraph{Tuning (validation only).} On a $4\times4$ grid Grokfast is fastest at $\alpha=0.9$, $\lambda=5$
+(1.8k steps to 95\% validation accuracy vs.\ 6.3k for AdamW on the same seeds). Because this lies on the grid edge
+we extended it: $\lambda=10,20$ is at most 8\% faster but validation accuracy then oscillates down to $\approx$90\%
+after grokking, so the speed-up saturates at $\lambda\approx5$. For the norm constraint, $r\le0.6$ cannot fit the
+training set at all; a finer sweep shows three regimes: $r\le0.8$ underfits on some seeds, $r=0.85$--$1.0$ generalises
+\emph{at the same time} as it memorises (300--1050 steps), and $r=1.2$ memorises at 200 steps and then groks late
+(18k steps) or not at all---the delay returns when the constrained norm is too large. \todo{E3b: 5-seed result for
+$r\in\{0.85,1.0,1.2\}$.}
+
+\paragraph{Speed.} Table~\ref{tab:e3} and Fig.~\ref{fig:e3} compare the methods with 5 seeds. Grokfast with weight
+decay groks at 1.25--2.1k steps, about $4\times$ faster than AdamW (4.0--9.4k), far from the $50\times$ reported by
+\citet{lee2024grokfast}, whose baselines were much slower. AdamW without weight decay never groks within 40k steps;
+its norm keeps growing. The norm constraint at the originally selected $r=0.8$ groks at $\approx$350 steps on 3/5
+seeds and underfits on the other two.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+method & grokked & $t_\text{grok}$ (steps) & final norm & emb.\ freqs (90\%) & logit top-5 share\\
+\midrule
+AdamW, wd $=0$ & 0/5 & $>$40k & 92 & 48 & 0.01\\
+AdamW, wd $=1$ (baseline) & 5/5 & 4.0k--9.4k & 38 & 5--9 & 0.81\\
+Grokfast, wd $=1$ & 5/5 & 1.25k--2.1k & 37 & 6--8 & 0.89\\
+Grokfast, wd $=0$ & 4/5 & 18k--25k & 100--200 & 34--46 & 0.63--0.79\\
+Norm constraint $r=0.8$, wd $=0$ & 3/5 & 350--400 & 34 & 4--5 & 0.95\\
+\bottomrule
+\end{tabular}
+\caption{Method comparison (5 seeds; ranges over seeds, means for norm and logit share).}
+\label{tab:e3}
+\end{table}
+
+\paragraph{Same solution?} Grokfast with weight decay ends in the same state as the baseline: norm $\approx$37,
+6--8 key frequencies, logit concentration 0.89 (Table~\ref{tab:e3}, Fig.~\ref{fig:mech}). Grokfast \emph{without}
+weight decay is the informative case: 4/5 seeds generalise (18--25k steps) while the weight norm grows to 100--200 and
+the embedding spectrum stays dense (34--46 frequencies), which at first sight suggests a different solution. The
+logits show otherwise: 63--79\% of their energy lies on five frequencies and the restricted loss is $\approx0$, so
+the network computes the same Fourier algorithm, but the excluded loss on the training set is $\sim10^4$: the large
+memorising components were never removed. Weight decay is therefore needed for the \emph{cleanup} phase, not for
+forming the circuit, and Grokfast accelerates circuit formation.
+
+\paragraph{Which frequencies?} For the same seed, the top-5 logit frequencies of different methods overlap far above
+chance (Jaccard 0.44--0.47 for Grokfast vs.\ AdamW; chance 0.05); seed 0 uses $\{7,10,15,42,43\}$ under both AdamW
+and Grokfast without weight decay. Rerunning identical configurations on CPU instead of MPS, which shifts
+$t_\text{grok}$ by $\approx$10\%, gives an overlap of 0.70. To separate the two sources of randomness we trained a
+$4\times4$ grid of initialisation seeds $\times$ data-split seeds (all 16 grok): sharing only the initialisation gives
+an overlap of 0.10, sharing only the data split 0.13, sharing neither 0.04 (Fig.~\ref{fig:mech}, right). The
+frequencies are thus fixed early by the \emph{combination} of initialisation and training data rather than by a
+``ticket'' contained in the initialisation alone, and Grokfast follows the same trajectory faster. The norm
+constraint, which rescales the initialisation, overlaps less with AdamW (0.14).
+
+\subsection{Other operations}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{$a-b \bmod p$} & \multicolumn{2}{c}{$a^2+ab+b^2 \bmod p$}\\
+method & grokked & $t_\text{grok}$ & grokked & final test acc\\
+\midrule
+AdamW, wd $=0$ & 0/3 & --- & 0/3 & 0.10--0.19\\
+AdamW, wd $=1$ & 3/3 & 13.0k--32.0k & 0/3 & 0.08--0.13\\
+Grokfast, wd $=1$ & 3/3 & 3.6k--4.2k & 0/3 & 0.19--0.30\\
+Grokfast, wd $=0$ & 0/3 & --- & 0/3 & 0.16--0.26\\
+Norm constraint $r=0.8$ & 1/3 & 500 & 0/3 & 0.09--0.14 (train 0.48--0.54)\\
+\bottomrule
+\end{tabular}
+\caption{The same five methods on two other operations ($f=0.3$, 40k-step budget, 3 seeds).}
+\label{tab:e5}
+\end{table}
+Table~\ref{tab:e5} repeats the comparison on subtraction and on $a^2+ab+b^2$. Subtraction groks 3--4$\times$ later
+than addition under AdamW, and Grokfast with weight decay again ends at the same norm ($\approx$37--43) roughly
+$5\times$ faster, so the ranking transfers. Without weight decay neither AdamW nor Grokfast groks. On
+$a^2+ab+b^2$ no method generalises within 40k steps at 30\% data: AdamW's norm stalls at 48 instead of falling,
+Grokfast reaches the highest test accuracy (19--30\%), and the norm constraint at $r=0.8$---tuned on addition---cannot
+even fit the training set, showing that the right norm is task-dependent and must be known in advance.
+
+\subsection{Failure cases and limitations}
+\emph{Norm constraint.} Its sweet spot is narrow and task-dependent: too small a norm underfits (2/5 seeds at
+$r=0.8$ on addition, all seeds on $a^2+ab+b^2$), too large a norm restores the delay ($r=1.2$).
+\emph{Grokfast.} Aggressive settings ($\alpha=0.99,\lambda=5$; $\lambda\ge10$) reach high accuracy quickly but then
+oscillate or collapse, and without weight decay the weights grow without bound (norm 100--250).
+\emph{Numerics.} After grokking the training loss reaches $10^{-7}$ and both losses spike repeatedly in float32
+(Fig.~\ref{fig:e0}), consistent with softmax collapse \citep{prieto2025edge}; running identical configurations on CPU
+instead of MPS shifts $t_\text{grok}$ by $\approx$10\% and changes some key frequencies, so single-seed timings are not
+meaningful. \emph{Regimes where nothing groks}: $d=32$, $f=0.2$ with wd $<3$, and $a^2+ab+b^2$ within our budget.
+\emph{Scope.} One task family, $p=113$, one-layer models, full-batch training and a fixed learning rate; 3--5 seeds
+per cell, so differences of less than about $\pm$30\% in $t_\text{grok}$ are within seed noise.
+
+\section{Discussion}
+Our results support the norm-based account of grokking and sharpen it. The delay is almost exactly proportional to
+$1/$wd, shrinks steeply with data and width, and disappears when training is confined to the norm of the generalising
+solution---and returns when the confined norm is larger. The accelerators, however, do not all work in the same way.
+Grokfast with weight decay is the same process run faster: same final norm, same sparse spectrum and largely the same
+frequencies. Grokfast without weight decay shows that forming the Fourier circuit and \emph{cleaning up} memorisation
+are separable: the circuit appears (restricted loss $\approx0$) while the weights keep growing, and only weight decay
+removes the memorising components. The norm constraint skips the high-norm memorisation phase altogether, which makes
+it the fastest method but also the most fragile, because the right norm is unknown for a new task. Grokfast's
+speed-up ($4$--$5\times$ here vs.\ $50\times$ reported) depends on how slow the baseline is, and it saturates.
+Finally, which frequencies a network uses is decided early by the combination of initialisation and data, not by
+either alone. \emph{Lessons learned}: censored runs and several seeds are essential (single runs vary by $2\times$);
+tuning grids must be extended when the optimum is on the edge (it changed our conclusion about the norm constraint);
+and weight-space summaries can mislead---the embedding spectrum alone would have suggested that Grokfast without
+weight decay learns a different algorithm.
 
 \section*{Team contributions}
 \todo{}

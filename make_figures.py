@@ -277,6 +277,43 @@ def fig_e2():
     save(fig, "e2_size")
 
 
+
+def fig_mech():
+    """(a) logit Fourier concentration and final norm per E3 method; (b) frequency overlap by what is shared."""
+    import json
+    mech = json.loads(Path("runs/E3/mechanism.json").read_text())
+    methods = list(dict.fromkeys(_key(o["name"]) for o in mech))
+    fig, axs = plt.subplots(1, 3, figsize=(12, 2.8), gridspec_kw={"wspace": 0.35})
+    cols = plt.cm.tab10(np.arange(len(methods)))
+    for mi, (m, col) in enumerate(zip(methods, cols)):
+        v = [o for o in mech if _key(o["name"]) == m]
+        axs[0].scatter([mi] * len(v), [o["logit_top5_share"] for o in v], color=col, s=16)
+        axs[1].scatter([o["wnorm"] for o in v], [o["emb_key_freqs"] for o in v], color=col, s=18, label=m)
+    axs[0].set_xticks(range(len(methods)), [m.replace("_", "\n") for m in methods], fontsize=7)
+    axs[0].set_title("logit energy on top-5 frequencies"); axs[0].set_ylim(0, 1.02)
+    axs[1].set_xlabel("final weight norm"); axs[1].set_ylabel("# freqs for 90% emb. energy")
+    axs[1].set_title("embedding sparsity vs norm"); axs[1].legend(frameon=False, fontsize=6)
+    # overlap bars
+    ov = json.loads(Path("runs/E6/init_vs_data.json").read_text())
+    e3 = {o["name"]: set(o["logit_top_freqs"]) for o in mech}
+    same_both = [len(e3[f"{m}_s{s}"] & e3[f"adamw_wd1_s{s}"]) / len(e3[f"{m}_s{s}"] | e3[f"adamw_wd1_s{s}"])
+                 for m in ("grokfast_wd1", "grokfast_wd0") for s in range(5)]
+    hw = json.loads(Path("runs/E6/hardware_rerun.json").read_text()) if Path("runs/E6/hardware_rerun.json").exists() else []
+    bars = [("both\n(CPU vs\nMPS)", hw), ("both\n(Grokfast\nvs AdamW)", same_both),
+            ("init\nonly", ov["same init, diff data"]), ("data\nonly", ov["diff init, same data"]),
+            ("neither", ov["diff init, diff data"])]
+    bars = [(n, v) for n, v in bars if v]
+    for bi, (n, v) in enumerate(bars):
+        v = np.asarray(v)
+        axs[2].bar(bi, v.mean(), color="#6a3d9a", alpha=0.75, width=0.65)
+        axs[2].errorbar(bi, v.mean(), yerr=v.std(ddof=1) / np.sqrt(len(v)), color="k", capsize=2, lw=0.8)
+    axs[2].axhline(0.052, color="#999", ls=":", lw=0.8)
+    axs[2].text(len(bars) - 0.5, 0.06, "chance", fontsize=6, color="#777", ha="right")
+    axs[2].set_xticks(range(len(bars)), [n for n, _ in bars], fontsize=6)
+    axs[2].set_title("top-5 logit freq. overlap by shared seed"); axs[2].set_ylabel("Jaccard")
+    save(fig, "mechanism")
+
+
 if __name__ == "__main__":
     which = sys.argv[1:] or ["E0"]
     for w in which:

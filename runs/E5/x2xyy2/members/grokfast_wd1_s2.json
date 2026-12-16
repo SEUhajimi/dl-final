@@ -1,0 +1,53 @@
+{
+ "member": {
+  "name": "grokfast_wd1_s2",
+  "seed": 2,
+  "data_seed": null,
+  "lr": 0.001,
+  "wd": 1.0,
+  "gf_alpha": 0.9,
+  "gf_lamb": 5.0,
+  "norm_ratio": 0.0
+ },
+ "group": {
+  "task": "x2xyy2",
+  "frac": 0.3,
+  "model": {
+   "p": 113,
+   "d_model": 128,
+   "n_heads": 4,
+   "d_mlp": 512,
+   "n_layers": 1,
+   "n_ctx": 3
+  },
+  "steps": 40000,
+  "eval_every": 50,
+  "fourier_every": 250,
+  "patience": 2000,
+  "ckpt_every": 0,
+  "betas": [
+   0.9,
+   0.98
+  ],
+  "warmup": 10
+ },
+ "stop_reason": "max_steps",
+ "last_step": 40000,
+ "t_mem": 800,
+ "t_grok_val": null,
+ "t_grok": null,
+ "t_grok99": null,
+ "final": {
+  "train_loss": 0.00012537254951894283,
+  "train_acc": 1.0,
+  "val_loss": 14.086329460144043,
+  "val_acc": 0.20317743718624115,
+  "test_loss": 14.473370552062988,
+  "test_acc": 0.19019915163516998,
+  "wnorm": 52.574440002441406,
+  "emb_norm": 18.44441795349121
+ },
+ "wall_seconds": 8488.14422082901,
+ "device": "mps",
+ "torch_version": "2.15.0"
+}
