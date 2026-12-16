@@ -1,18 +1,34 @@
-\documentclass[10pt]{article}
-\usepackage[margin=0.9in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,caption,subcaption}
-\usepackage[numbers,sort&compress]{natbib}
-\hypersetup{colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
-\captionsetup{font=small}
-\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
-\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}
+\documentclass[letterpaper]{article}
+% AAAI format (AAAI-21 style file, included); compiles with pdflatex or tectonic.
+\usepackage{aaai21}
+\ifdefined\XeTeXversion   % tectonic / xelatex: Times-like OpenType fonts
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\else
+  \usepackage{times}
+  \usepackage{helvet}
+  \usepackage{courier}
+\fi
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{natbib}
+\frenchspacing
+\setcounter{secnumdepth}{2}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.9}\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}\renewcommand{\dblfloatpagefraction}{0.8}
 
 \title{What Sets the Grokking Delay, and Do Accelerators Work the Same Way?}
-\author{TODO team member names \\ \small Code: \url{https://github.com/SEUhajimi/dl-final}}
-\date{NYU Deep Learning, Fall 2026 --- Project 3}
+\author{Author Name 1, Author Name 2, Author Name 3}
+\affiliations{\\NYU Deep Learning, Fall 2026 -- Project 3\\
+\{netid1, netid2, netid3\}@nyu.edu\\
+Code: \texttt{github.com/SEUhajimi/dl-final}}
 
+\makeatletter\gdef\copyright@on{}\makeatother   % class report: no AAAI copyright slug
 \begin{document}
 \maketitle
 
@@ -92,17 +108,17 @@ All experiments ran on one Apple M3 laptop (MPS and CPU, $\approx$26 hours in to
 
 \section{Results}
 \subsection{Reproducing grokking}
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{../figures/e0_curves.pdf}\\[2pt]
-\includegraphics[width=0.36\linewidth]{../figures/e0_progress.pdf}\hfill
-\includegraphics[width=0.62\linewidth]{../figures/e0_spectrum.pdf}
+\includegraphics[width=\textwidth]{../figures/e0_curves.pdf}\\[2pt]
+\includegraphics[width=0.30\textwidth]{../figures/e0_progress.pdf}\hfill
+\includegraphics[width=0.52\textwidth]{../figures/e0_spectrum.pdf}
 \caption{Baseline, 5 seeds (median and range; vertical lines: $t_\text{grok}$ per seed). Top: memorisation at 150
 steps, grokking at 4.2k--10k steps; the weight norm grows during memorisation and falls while the model groks; the
 embedding concentrates on 4--5 frequencies. Bottom left: excluded loss rises and restricted loss falls before the
 test loss does. Bottom right: embedding spectrum of seed 0 at initialisation, after memorisation and at the end.}
 \label{fig:e0}
-\end{figure}
+\end{figure*}
 All five baseline seeds memorise at 150 steps and grok at 4.2k, 6.4k, 7.5k, 8.5k and 10.0k steps (final test
 accuracy $\ge99.9\%$; Fig.~\ref{fig:e0}). The total weight norm rises from 42 to $\approx$60 while the training set is
 memorised and falls to $\approx$35 as the network groks. The final embeddings put 90\% of their energy on 4--5
@@ -111,13 +127,13 @@ starts rising and the restricted loss falling well before the test loss drops, s
 plateau and the sudden jump in test accuracy corresponds to the removal of the memorising components.
 
 \subsection{Weight decay and training data (controlled experiment 1)}
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{../figures/e1_phase.pdf}
+\includegraphics[width=\textwidth]{../figures/e1_phase.pdf}
 \caption{Weight decay $\times$ training fraction, 3 seeds each (75 runs). Left: median $t_\text{grok}$ (censored runs
 count as $>$40k). Middle: delay vs.\ wd with per-fraction log--log fits. Right: test accuracy at wd $=1$.}
 \label{fig:e1}
-\end{figure}
+\end{figure*}
 Fig.~\ref{fig:e1} shows the delay over wd $\in\{0,0.1,0.3,1,3\}$ and $f\in\{0.2,0.3,0.4,0.5,0.7\}$. For $f\ge0.3$ the
 delay follows a power law in weight decay with log--log slopes of $-1.03$, $-1.28$, $-1.20$ and $-1.03$, i.e.\ the
 delay is close to proportional to $1/\text{wd}$---the time weight decay needs to shrink the weights, as the norm
@@ -128,34 +144,57 @@ data are scarce. At $f=0.2$ the scaling breaks down: only wd $=3$ groks reliably
 longer depends on wd, suggesting that here data, not regularisation, is the bottleneck.
 
 \subsection{Model size (controlled experiment 2)}
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.8\linewidth]{../figures/e2_size.pdf}
+\includegraphics[width=0.62\textwidth]{../figures/e2_size.pdf}
 \caption{Model width ($d_\text{mlp}=4d$) and depth at $f=0.3$, wd $=1$; 3 seeds each.}
 \label{fig:e2}
-\end{figure}
+\end{figure*}
 Wider models memorise and grok faster (Fig.~\ref{fig:e2}): median $t_\text{grok}$ is 11.7k, 6.2k and 3.4k steps
 for $d=64,128,256$, while at $d=32$ memorisation alone takes $\approx$1.3k steps and two of three seeds do not grok
 within 40k steps. A second layer ($d=128$) speeds up memorisation (100 steps) but not grokking (5.4--7.5k steps), so
 width rather than depth controls the delay in this task. Over-parameterisation thus helps rather than hurts.
 
 \subsection{Do accelerators reach the same solution?}\label{sec:methods}
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{../figures/e3_methods.pdf}
+\includegraphics[width=\textwidth]{../figures/e3_methods.pdf}
 \caption{Method comparison, 5 seeds each. Grokfast at the validation-selected $\alpha=0.9,\lambda=5$; norm
 constraint at $r=0.8$ (original grid), $r=0.85$ (extended grid) and $r=1.0,1.2$. Left: $t_\text{grok}$ (bar:
 median; dotted: budget). Right: number of frequencies holding 90\% of the embedding energy at the end.}
 \label{fig:e3}
-\end{figure}
-\begin{figure}[t]
+\end{figure*}
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{../figures/mechanism.pdf}
+\includegraphics[width=\textwidth]{../figures/mechanism.pdf}
 \caption{Mechanism of the final networks. Left: share of the centred logit energy on the top-5 frequencies (runs of Fig.~\ref{fig:e3}).
 Middle: embedding sparsity vs.\ final weight norm. Right: overlap of the top-5 logit frequencies between pairs of
 runs, by what the two runs share (mean $\pm$ s.e.; ``both'' = same initialisation and data split; GF = Grokfast).}
 \label{fig:mech}
-\end{figure}
+\end{figure*}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & Grok. & $t_\text{grok}$ & Norm & Freqs & Logit\\
+\midrule
+AdamW, wd $0$ & 0/5 & $>$40k & 92 & 47--49 & 0.01\\
+AdamW, wd $1$ & 5/5 & 4.0k--9.4k & 38 & 5--9 & 0.81\\
+Grokfast, wd $1$ & 5/5 & 1.25k--2.1k & 37 & 6--8 & 0.89\\
+Grokfast, wd $0$ & 4/5 & 18k--25k & 170 & 34--46 & 0.63\\
+Norm $r{=}0.8$ & 3/5 & 350--400 & 34 & 3--5 & 0.95\\
+Norm $r{=}0.85$ & 5/5 & 300--750 & 36 & 3--6 & 0.92\\
+Norm $r{=}1.0$ & 5/5 & 450--900 & 42 & 4--30 & 0.77\\
+Norm $r{=}1.2$ & 5/5 & 1.95k--29.9k & 51 & 8--24 & 0.29\\
+\bottomrule
+\end{tabular}
+\caption{Method comparison, 5 seeds per row. Grok.: seeds reaching 95\% test accuracy; $t_\text{grok}$: range
+over grokked seeds; Norm: final weight norm (mean); Freqs: frequencies holding 90\% of the embedding energy
+(range); Logit: share of the centred logits on the top-5 frequencies (mean). AdamW wd $1$ is the baseline; the
+norm constraint (Norm) uses wd $=0$; $r=0.8$ was selected on the original grid, $r=0.85$ on the extended one.}
+\label{tab:e3}
+\end{table}
 \paragraph{Tuning (validation only).} On a $4\times4$ grid Grokfast is fastest at $\alpha=0.9$, $\lambda=5$
 (1.8k steps to 95\% validation accuracy vs.\ 6.3k for AdamW on the same seeds). Because this lies on the grid edge
 we extended it: $\lambda=10,20$ is at most 8\% faster but validation accuracy then oscillates down to $\approx$90\%
@@ -173,27 +212,7 @@ decay groks at 1.25--2.1k steps, about $4\times$ faster than AdamW (4.0--9.4k), 
 its norm keeps growing. The norm constraint at the originally selected $r=0.8$ groks at $\approx$350 steps on 3/5
 seeds and underfits on the other two.
 
-\begin{table}[t]
-\centering\small
-\begin{tabular}{lccccc}
-\toprule
-method & grokked & $t_\text{grok}$ (steps) & final norm & emb.\ freqs (90\%) & logit top-5 share\\
-\midrule
-AdamW, wd $=0$ & 0/5 & $>$40k & 92 & 47--49 & 0.01\\
-AdamW, wd $=1$ (baseline) & 5/5 & 4.0k--9.4k & 38 & 5--9 & 0.81\\
-Grokfast, wd $=1$ & 5/5 & 1.25k--2.1k & 37 & 6--8 & 0.89\\
-Grokfast, wd $=0$ & 4/5 & 18k--25k & 170 & 34--46 & 0.63\\
-Norm constraint $r=0.8$ & 3/5 & 350--400 & 34 & 3--5 & 0.95\\
-Norm constraint $r=0.85$ & 5/5 & 300--750 & 36 & 3--6 & 0.92\\
-Norm constraint $r=1.0$ & 5/5 & 450--900 & 42 & 4--30 & 0.77\\
-Norm constraint $r=1.2$ & 5/5 & 1.95k--29.9k & 51 & 8--24 & 0.29\\
-\bottomrule
-\end{tabular}
-\caption{Method comparison, 5 seeds per row. $t_\text{grok}$ and embedding frequencies: range over seeds (grokked
-seeds only for $t_\text{grok}$); final norm and logit top-5 share: mean over seeds. The norm constraint uses wd $=0$;
-$r=0.8$ was selected on the original grid, $r=0.85$ on the extended one.}
-\label{tab:e3}
-\end{table}
+
 
 \paragraph{Same solution?} Grokfast with weight decay ends in the same state as the baseline: norm $\approx$37,
 6--8 key frequencies, logit concentration 0.89 (Table~\ref{tab:e3}, Fig.~\ref{fig:mech}). Grokfast \emph{without}
@@ -219,19 +238,22 @@ constraint, which rescales the initialisation, overlaps less with AdamW (0.14).
 \subsection{Other operations}
 \begin{table}[t]
 \centering\small
-\begin{tabular}{lcccc}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
 \toprule
- & \multicolumn{2}{c}{$a-b \bmod p$} & \multicolumn{2}{c}{$a^2+ab+b^2 \bmod p$}\\
-method & grokked & $t_\text{grok}$ & grokked & final test acc\\
+ & \multicolumn{2}{c}{$a-b$} & $a^2+ab+b^2$\\
+Method & Grok. & $t_\text{grok}$ & test acc.\\
 \midrule
-AdamW, wd $=0$ & 0/3 & --- & 0/3 & 0.10--0.19\\
-AdamW, wd $=1$ & 3/3 & 13.0k--32.0k & 0/3 & 0.08--0.13\\
-Grokfast, wd $=1$ & 3/3 & 3.6k--4.2k & 0/3 & 0.19--0.30\\
-Grokfast, wd $=0$ & 0/3 & --- & 0/3 & 0.16--0.26\\
-Norm constraint $r=0.8$ & 1/3 & 500 & 0/3 & 0.09--0.14 (train 0.48--0.54)\\
+AdamW, wd $0$ & 0/3 & --- & 0.10--0.19\\
+AdamW, wd $1$ & 3/3 & 13.0k--32.0k & 0.08--0.13\\
+Grokfast, wd $1$ & 3/3 & 3.6k--4.2k & 0.19--0.30\\
+Grokfast, wd $0$ & 0/3 & --- & 0.16--0.26\\
+Norm $r{=}0.8$ & 1/3 & 500 & 0.09--0.14\\
 \bottomrule
 \end{tabular}
-\caption{The same five methods on two other operations ($f=0.3$, 40k-step budget, 3 seeds).}
+\caption{The same five methods on two other operations ($\bmod\ p$, $f=0.3$, 40k-step budget, 3 seeds). No run
+groks $a^2+ab+b^2$; its final test accuracy is shown (the norm constraint reaches only 0.48--0.54 train
+accuracy).}
 \label{tab:e5}
 \end{table}
 Table~\ref{tab:e5} repeats the comparison on subtraction and on $a^2+ab+b^2$. Subtraction groks 3--4$\times$ later
@@ -241,7 +263,7 @@ $a^2+ab+b^2$ no method generalises within 40k steps at 30\% data: AdamW's norm s
 Grokfast reaches the highest test accuracy (19--30\%), and the norm constraint at $r=0.8$---tuned on addition---cannot
 even fit the training set, showing that the right norm is task-dependent and must be known in advance.
 
-\subsection{Failure cases and limitations}
+\subsection{Failure cases and limitations}\label{sec:fail}
 \emph{Norm constraint.} Its sweet spot is narrow and task-dependent: too small a norm underfits (2/5 seeds at
 $r=0.8$ on addition, all seeds on $a^2+ab+b^2$), too large a norm restores the delay ($r=1.2$, 5/5 seeds).
 \emph{Grokfast.} Aggressive settings ($\alpha=0.99,\lambda=5$; $\lambda\ge10$) reach high accuracy quickly but then
@@ -269,14 +291,23 @@ tuning grids must be extended when the optimum is on the edge (it changed our co
 and weight-space summaries can mislead---the embedding spectrum alone would have suggested that Grokfast without
 weight decay learns a different algorithm.
 
+\section{Reproducibility}
+The repository contains the vectorised model and optimisers (\texttt{grok/}), the experiment definitions
+(\texttt{experiments.py}), the runner (\texttt{python run.py E0 \dots}), the validation-based selection script
+(\texttt{select\_e4.py}), the mechanistic analysis (\texttt{analysis\_mechanism.py}), the unit tests
+(\texttt{tests/}) and the figure script (\texttt{make\_figures.py}). Every run stores its configuration, training
+history and summary; final weights are kept for the baseline and the method comparison. All figures and tables
+are regenerated from these files without retraining. The README lists the command and run time of each
+experiment; the full set takes about 26 hours on one laptop. Results on CPU and MPS differ by about 10\% in
+$t_\text{grok}$ (\S\ref{sec:fail}).
+
 \section*{Team contributions}
-\todo{}
+\textbf{[TODO: names and individual contributions.]}
 \section*{Acknowledgements}
 We used Claude (Anthropic), an LLM coding assistant, to write the code, run the experiments and draft this report
 under our direction; we reviewed the code, the results and the text, and take responsibility for them. Correctness
 of the core components is checked by unit tests against independent references (\texttt{tests/}). No external
 grokking code was used; the baseline follows the setup described by \citet{nanda2023progress}.
 
-\bibliographystyle{abbrvnat}
 \bibliography{refs}
 \end{document}

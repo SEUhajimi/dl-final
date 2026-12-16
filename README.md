@@ -1,6 +1,6 @@
 # Grokking: what sets the delay, and do accelerators work the same way?
 
-NYU Deep Learning, Fall 2026 — Project 3. Report: `report/report.pdf` (source `report/report.tex`, build with `tectonic report.tex`).
+NYU Deep Learning, Fall 2026 — Project 3. Report: `report/report.pdf` (source `report/report.tex`, AAAI-21 style, included; build with `tectonic report.tex` in `report/`).
 
 **Question.** Small transformers trained on modular addition first memorise the training set and only much
 later generalise ("grokking"). We measure how the length of this delay depends on weight decay, the amount of
