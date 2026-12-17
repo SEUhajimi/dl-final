@@ -2,7 +2,7 @@
  {
   "name": "adamw_wd0_s0",
   "emb_key_freqs": 47,
-  "logit_top5_share": 0.024437541142106056,
+  "logit_top5_share": 0.024437539279460907,
   "logit_top_freqs": [
    42,
    15,
@@ -19,7 +19,7 @@
  {
   "name": "adamw_wd0_s1",
   "emb_key_freqs": 49,
-  "logit_top5_share": 0.007081334013491869,
+  "logit_top5_share": 0.007081334479153156,
   "logit_top_freqs": [
    18,
    39,
@@ -70,7 +70,7 @@
  {
   "name": "adamw_wd0_s4",
   "emb_key_freqs": 48,
-  "logit_top5_share": 0.0021625321824103594,
+  "logit_top5_share": 0.002162532415241003,
   "logit_top_freqs": [
    19,
    33,
@@ -87,7 +87,7 @@
  {
   "name": "adamw_wd1_s0",
   "emb_key_freqs": 9,
-  "logit_top5_share": 0.641685426235199,
+  "logit_top5_share": 0.6416853666305542,
   "logit_top_freqs": [
    10,
    42,
@@ -121,7 +121,7 @@
  {
   "name": "adamw_wd1_s2",
   "emb_key_freqs": 7,
-  "logit_top5_share": 0.7432361841201782,
+  "logit_top5_share": 0.743236243724823,
   "logit_top_freqs": [
    56,
    17,
@@ -172,7 +172,7 @@
  {
   "name": "grokfast_wd0_s0",
   "emb_key_freqs": 34,
-  "logit_top5_share": 0.6787648797035217,
+  "logit_top5_share": 0.6787649393081665,
   "logit_top_freqs": [
    15,
    10,
@@ -240,7 +240,7 @@
  {
   "name": "grokfast_wd0_s4",
   "emb_key_freqs": 46,
-  "logit_top5_share": 0.3549953103065491,
+  "logit_top5_share": 0.35499534010887146,
   "logit_top_freqs": [
    33,
    50,
@@ -308,7 +308,7 @@
  {
   "name": "grokfast_wd1_s3",
   "emb_key_freqs": 7,
-  "logit_top5_share": 0.8071945309638977,
+  "logit_top5_share": 0.8071945905685425,
   "logit_top_freqs": [
    45,
    32,
@@ -359,7 +359,7 @@
  {
   "name": "normcon_wd0_s1",
   "emb_key_freqs": 5,
-  "logit_top5_share": 0.9353599548339844,
+  "logit_top5_share": 0.9353598356246948,
   "logit_top_freqs": [
    18,
    36,
@@ -376,7 +376,7 @@
  {
   "name": "normcon_wd0_s2",
   "emb_key_freqs": 5,
-  "logit_top5_share": 0.9789832830429077,
+  "logit_top5_share": 0.9789833426475525,
   "logit_top_freqs": [
    4,
    44,

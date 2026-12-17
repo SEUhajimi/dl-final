@@ -1,10 +1,13 @@
-"""Mechanism check for the E3 methods: is the final network a Fourier-circuit solution?
+"""Mechanism check: is the final network a Fourier-circuit solution, and which frequencies does it use?
 
-For every E3 member (final weights) computes
+    python analysis_mechanism.py     # everything below (needs the final .pt weights of E0, E2, E3, E3b, E6)
+
+For every member of a group (final weights) `main` computes
   * embedding spectrum concentration (# freqs for 90% of embedding energy),
   * logit spectrum concentration: share of centred logit energy on the top-5 (a+b)-frequencies,
   * restricted loss (test) and excluded loss (train) using the top-5 logit frequencies.
-Writes runs/E3/mechanism.json and prints a table.
+Writes runs/<EXP>/mechanism.json and prints a table. `overlap`, `init_vs_data` and `hardware_rerun`
+compare the top-5 logit frequencies between runs (Jaccard index).
 """
 import json
 from collections import defaultdict
@@ -55,10 +58,6 @@ def main(exp="E3", group="methods", topk=5):
               f" restricted {o['restricted_test_loss']:.3g} excluded {o['excluded_train_loss']:.3g}")
 
 
-if __name__ == "__main__":
-    main()
-    overlap()
-
 
 def overlap(exp="E3", ref="adamw_wd1"):
     """Jaccard overlap of the top-5 logit frequencies with the reference method, same seed."""
@@ -107,3 +106,36 @@ def init_vs_data(exp="E6", group="init_x_data"):
     for i, d, s, acc in items:
         print(f"  i{i} d{d}: {sorted(s)} acc {acc:.3f}")
     return res
+
+
+def top_logit_freqs(path, cfg, topk=5):
+    P = stack([torch.load(path)])
+    le = logit_freq_energy(P, cfg)[0]
+    return {int(k) + 1 for k in torch.argsort(le, descending=True)[:topk]}
+
+
+def hardware_rerun(seeds=(0, 1, 2)):
+    """Same init and data, different hardware: E0 (Apple MPS) vs E2 d=128, 1 layer (CPU), same seeds.
+
+    The two configurations are identical except for early stopping (E2 stops once val acc has stayed
+    >= 99% for 1k steps), so differences come from floating-point non-determinism across devices.
+    """
+    cfg = ModelCfg()
+    res = []
+    for s in seeds:
+        a = top_logit_freqs(f"runs/E0/base/members/s{s}.pt", cfg)
+        b = top_logit_freqs(f"runs/E2/d128_L1/members/s{s}.pt", cfg)
+        res.append(len(a & b) / len(a | b))
+        print(f"  seed {s}: MPS {sorted(a)}  CPU {sorted(b)}  Jaccard {res[-1]:.2f}")
+    Path("runs/E6/hardware_rerun.json").write_text(json.dumps(res))
+    print(f"hardware rerun: mean Jaccard {np.mean(res):.2f}")
+    return res
+
+
+if __name__ == "__main__":
+    main("E3", "methods")
+    overlap("E3")
+    main("E3b", "normcon5")
+    main("E6", "init_x_data")
+    init_vs_data("E6", "init_x_data")
+    hardware_rerun()

@@ -14,7 +14,7 @@ from grok.results import censored, load_members
 
 def main(with_ext=False):
     """with_ext: also select from the grid extensions E4b / E4c (default: E4 only; the extensions are
-    reported as a robustness check: larger Grokfast lambda is <= 8% faster but unstable after grokking)."""
+    reported as a robustness check: larger Grokfast lambda is < 10% faster but unstable after grokking)."""
     rs = load_members("runs/E4")
     for ext in ("E4b", "E4c"):
         if Path(f"runs/{ext}").exists():

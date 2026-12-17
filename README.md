@@ -45,7 +45,7 @@ every member's summary json (runs before Dec 15 do not record it: E0, E3, E4 ran
 
 ## Status
 All experiments are finished and their results are committed under `runs/` (summaries `.json`, learning curves
-`.npz`; final weights `.pt` only for E0, E3; the others are git-ignored). `python tools/status.py` prints a table.
+`.npz`; final weights `.pt` for E0, E2 (d=128, 1 layer), E3, E3b and E6, which the mechanism analysis needs; the others are git-ignored). `python tools/status.py` prints a table.
 E0, E1, E3, E3b, E4, E5, E6 and E2 (2-layer) ran on Apple MPS; E2 (1-layer widths), E4b, E4c on CPU.
 
 ## Reproducing the experiments
@@ -60,7 +60,7 @@ E0, E1, E3, E3b, E4, E5, E6 and E2 (2-layer) ran on Apple MPS; E2 (1-layer width
 | `python run.py E3b` | norm constraint r ∈ {0.85, 1.0, 1.2}, 5 seeds | 1.0 h (MPS) |
 | `python run.py E5` | subtraction and a²+ab+b² | 4.1 h (MPS) |
 | `python run.py E6` | init seed × data-split seed: what fixes the key frequencies | 31 min (MPS) |
-| `python analysis_mechanism.py` | logit Fourier concentration, restricted/excluded loss, frequency overlap (needs `.pt`) | ~1 min |
+| `python analysis_mechanism.py` | logit Fourier concentration, restricted/excluded loss (E3, E3b, E6), frequency overlap by shared seed, CPU-vs-MPS rerun → `runs/*/mechanism.json`, `runs/E6/*.json` | ~1 min |
 | `python make_figures.py E0 E0_progress E1 E2 E3 E4 mech` | all figures → `figures/` | ~1 min |
 
 Every group of runs writes `runs/<EXP>/<group>/members/<name>.{json,npz}` (summary + full learning curves);
