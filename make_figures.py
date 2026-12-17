@@ -247,7 +247,8 @@ def fig_e1():
     im = axs[0].imshow(np.log10(T), cmap="viridis_r", aspect="auto", origin="lower")
     for i in range(len(wds)):
         for j in range(len(fracs)):
-            med = f">{cap // 1000}k" if T[i, j] > cap else f"{T[i, j] / 1000:.1f}k"
+            med = (f">{cap // 1000}k" if T[i, j] > cap else f"{T[i, j]:.0f}" if T[i, j] < 1000
+                   else f"{T[i, j] / 1000:.1f}k")
             txt = med + ("" if G[i, j] in (0, 1) else f"\n({G[i, j]:.0%})")
             axs[0].text(j, i, txt, ha="center", va="center", fontsize=8.5, color="w")
     axs[0].set_xticks(range(len(fracs)), [f"{f:g}" for f in fracs]); axs[0].set_xlabel("training fraction")

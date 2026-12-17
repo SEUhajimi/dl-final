@@ -37,7 +37,7 @@ Small transformers trained on modular addition memorise their training set withi
 generalise only thousands of steps later (``grokking''). We reproduce this at small scale and ask what sets the
 length of the delay and whether two published accelerators---Grokfast gradient filtering and a weight-norm
 constraint---shorten it by reaching the same solution faster. Training many independent models in one vectorised
-ensemble lets us run 3--5 seeds for every configuration ($\approx$400 runs on a laptop). We find that (i) the delay
+ensemble lets us run 3--5 seeds for every configuration ($\approx$250 runs on a laptop). We find that (i) the delay
 scales almost exactly as $1/\text{weight decay}$ and shrinks steeply with the amount of training data and with model
 width; (ii) Grokfast is $\approx4\times$ faster in this setting, not the reported $50\times$, and its speed-up
 saturates; (iii) constraining the weight norm to the norm of the generalising solution removes the delay entirely,
@@ -76,7 +76,7 @@ identities; their progress measures show the circuit forms gradually during the 
 phase driven by weight decay. \citet{liu2022effective} relate grokking to representation learning;
 \citet{liu2023omnigrok} attribute it to a mismatch between the initial weight norm and the norm of generalising
 solutions and remove the delay by constraining the norm. \citet{varma2023circuit} explain it via circuit efficiency.
-\citet{lee2024grokfast} amplify the slow component of the gradient and report up to $50\times$ faster grokking.
+\citet{lee2024grokfast} amplify the slow component of the gradient and report more than $50\times$ faster grokking.
 \citet{thilak2022slingshot} and \citet{prieto2025edge} link late-training instabilities and grokking without weight
 decay to optimiser dynamics and floating-point softmax collapse. \citet{minegishi2023tickets} argue that a ``grokking
 ticket'' sub-network, not the norm alone, explains delayed generalisation. \citet{zhong2023clock} show that different
@@ -95,8 +95,8 @@ $g_t+\lambda\bar g_t$. \emph{Norm constraint}: weight decay off; after every ste
 the total norm equals $r$ times the initial norm. Both were tuned on validation (\S\ref{sec:methods}).
 \paragraph{Metrics.} $t_\text{mem}$: first step with $\ge99\%$ train accuracy; $t_\text{grok}$: first step with
 $\ge95\%$ test accuracy; delay $=t_\text{grok}-t_\text{mem}$ (evaluated every 50 steps). Runs that never reach a
-threshold are kept and reported as censored at the budget (40k steps). Members stop early once validation accuracy
-has stayed $\ge99\%$ for 1--2k steps. Mechanistic measures: share of the embedding energy per Fourier frequency;
+threshold are kept and reported as censored at the budget (40k steps; 20k for tuning). Except in the baseline,
+which runs the full budget, members stop early once validation accuracy has stayed $\ge99\%$ for 1--2k steps. Mechanistic measures: share of the embedding energy per Fourier frequency;
 \emph{logit concentration}, the share of the class-centred logit table along $\cos/\sin(w_k(a+b))$ for the top-5
 frequencies; restricted and excluded loss \citep{nanda2023progress}.
 \paragraph{Implementation.} All code was written for this project in PyTorch. Every parameter carries a leading
@@ -138,7 +138,7 @@ Fig.~\ref{fig:e1} shows the delay over wd $\in\{0,0.1,0.3,1,3\}$ and $f\in\{0.2,
 delay follows a power law in weight decay with log--log slopes of $-1.03$, $-1.28$, $-1.20$ and $-1.03$, i.e.\ the
 delay is close to proportional to $1/\text{wd}$---the time weight decay needs to shrink the weights, as the norm
 explanation predicts. More data shortens the delay steeply: at wd $=1$ the median $t_\text{grok}$ is 6.3k, 1.4k, 0.5k
-and 0.3k steps for $f=0.3,0.4,0.5,0.7$. Without weight decay no run groks for $f\le0.5$ (at $f=0.5$ test accuracy
+and 0.35k steps for $f=0.3,0.4,0.5,0.7$. Without weight decay no run groks for $f\le0.5$ (at $f=0.5$ test accuracy
 stalls at 68--81\%), but at $f=0.7$ two of three seeds grok at 6--8k steps, so weight decay is necessary only when
 data are scarce. At $f=0.2$ the scaling breaks down: only wd $=3$ groks reliably (26--37k steps) and the delay no
 longer depends on wd, suggesting that here data, not regularisation, is the bottleneck.
@@ -197,10 +197,10 @@ norm constraint (Norm) uses wd $=0$; $r=0.8$ was selected on the original grid, 
 \end{table}
 \paragraph{Tuning (validation only).} On a $4\times4$ grid Grokfast is fastest at $\alpha=0.9$, $\lambda=5$
 (1.8k steps to 95\% validation accuracy vs.\ 6.3k for AdamW on the same seeds). Because this lies on the grid edge
-we extended it: $\lambda=10,20$ is at most 8\% faster but validation accuracy then oscillates down to $\approx$90\%
+we extended it (8k-step budget): $\lambda=10,20$ is less than 10\% faster but validation accuracy then oscillates down to $\approx$90\%
 after grokking, so the speed-up saturates at $\lambda\approx5$. For the norm constraint, $r\le0.6$ cannot fit the
 training set at all; a finer sweep shows three regimes: $r\le0.8$ underfits on some seeds, $r=0.85$--$1.0$ generalises
-\emph{at the same time} as it memorises (300--1050 steps), and $r=1.2$ memorises at 200 steps and then groks late
+shortly after it memorises (300--1050 steps), and $r=1.2$ memorises at 200 steps and then groks late
 (18k steps) or not at all---the delay returns when the constrained norm is too large. With 5 seeds each
 (Table~\ref{tab:e3}), the validation-selected $r=0.85$ groks on every seed at 300--750 steps (delay $\le$150 steps),
 $r=1.0$ at 450--900, and $r=1.2$ memorises at 200 steps but groks only after 1.95k--29.9k steps (median 7.45k, as
@@ -256,9 +256,9 @@ groks $a^2+ab+b^2$; its final test accuracy is shown (the norm constraint reache
 accuracy).}
 \label{tab:e5}
 \end{table}
-Table~\ref{tab:e5} repeats the comparison on subtraction and on $a^2+ab+b^2$. Subtraction groks 3--4$\times$ later
-than addition under AdamW, and Grokfast with weight decay again ends at the same norm ($\approx$37--43) roughly
-$5\times$ faster, so the ranking transfers. Without weight decay neither AdamW nor Grokfast groks. On
+Table~\ref{tab:e5} repeats the comparison on subtraction and on $a^2+ab+b^2$. Subtraction groks about $3\times$ later
+than addition under AdamW (median 21.8k vs.\ 7.5k steps), and Grokfast with weight decay again ends at the same
+norm ($\approx$37--43), $5$--$6\times$ faster, so the ranking transfers. Without weight decay neither AdamW nor Grokfast groks. On
 $a^2+ab+b^2$ no method generalises within 40k steps at 30\% data: AdamW's norm stalls at 48 instead of falling,
 Grokfast reaches the highest test accuracy (19--30\%), and the norm constraint at $r=0.8$---tuned on addition---cannot
 even fit the training set, showing that the right norm is task-dependent and must be known in advance.
