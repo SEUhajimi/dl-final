@@ -1,11 +1,28 @@
 # Grokking: what sets the delay, and do accelerators work the same way?
 
-NYU Deep Learning, Fall 2026 — Project 3. Report: `report/report.pdf` (source `report/report.tex`, AAAI-21 style, included; build with `tectonic report.tex` in `report/`).
+NYU Deep Learning, Fall 2026 — Project 3. Report: `report/` (AAAI-21 template included; build with `tectonic report.tex` inside `report/`).
 
 **Question.** Small transformers trained on modular addition first memorise the training set and only much
 later generalise ("grokking"). We measure how the length of this delay depends on weight decay, the amount of
 training data and model size, and test whether two published accelerators — Grokfast (gradient filtering) and
 an Omnigrok-style weight-norm constraint — shorten it by reaching the same Fourier circuit faster.
+
+## Main results
+Modular addition, p = 113, 1-layer transformer (Nanda et al. 2023), 30% training data unless noted; 3–5 seeds per
+setting; all numbers on the held-out test split.
+- **Baseline reproduces** (`figures/e0_*`): memorisation at 150 steps, grokking at 4.2k–10k steps; weight norm
+  42 → 60 → 35; 4–5 key Fourier frequencies; restricted / excluded loss move before the test loss.
+- **Delay ∝ 1/weight decay** (`figures/e1_phase`): log–log slopes −1.03 to −1.28 for training fractions 0.3–0.7.
+  More data and wider models shorten the delay; a second layer speeds up only memorisation (`figures/e2_size`).
+- **Grokfast** (`figures/e3_methods`): ≈4–5× faster than AdamW (not 50×), saturating at λ ≈ 5; with weight decay it
+  ends in the same state as AdamW.
+- **Norm constraint**: at r = 0.85 × init norm all 5 seeds generalise at 300–750 steps with no delay; r ≤ 0.8
+  underfits on some seeds, r = 1.2 brings the delay back (median 7.45k). The right r is task-dependent.
+- **Mechanism** (`figures/mechanism`): Grokfast without weight decay still builds the Fourier circuit (logits
+  concentrated, restricted loss ≈ 0) but never removes the memorising components — weight decay does the cleanup.
+  Which frequencies are used is fixed by the combination of initialisation and data split (Jaccard 0.70 if both are
+  shared, 0.10 / 0.13 if only one, 0.04 if neither).
+- **Other operations**: on a − b the ranking of methods is the same; on a² + ab + b² nothing groks within 40k steps.
 
 ## Setup
 macOS / Linux:
@@ -56,9 +73,15 @@ finished groups are skipped when a command is re-run. Model weights (`*.pt`) are
 - `grok/optim.py` — AdamW (matches `torch.optim.AdamW`), Grokfast-EMA, weight-norm constraint, all per member.
 - `grok/train.py` — training loop with evaluation, early stopping on validation, member compaction.
 - `grok/metrics.py`, `grok/progress.py` — accuracy/loss, Fourier embedding spectrum, restricted / excluded loss.
-- `experiments.py` — every experiment's configuration; `run.py` — runner; `make_figures.py` — figures.
+- `grok/results.py` — loading run summaries; censored times.
+- `experiments.py` — every experiment's configuration; `run.py` — runner (skips finished groups).
+- `select_e4.py` — picks Grokfast / norm-constraint settings on validation → `configs/e3_choice.json`.
+- `analysis_mechanism.py` — logit Fourier concentration, restricted / excluded loss, frequency overlap.
+- `make_figures.py` — all figures; `tools/status.py` — progress table of all runs.
+- `tests/test_ensemble.py` — vectorised forward == reference transformer, AdamW == `torch.optim.AdamW`, ensemble
+  member == model trained alone, splits are disjoint.
 
 ## Acknowledgements
-Code written for this project with the help of Claude (Anthropic) as a coding assistant; all code was
-reviewed and tested by the authors. Architecture and hyper-parameters follow Nanda et al. (2023); Grokfast follows
+Claude (Anthropic), an LLM coding assistant, was used to write the code, run the experiments and draft the
+analysis under the team's direction; correctness of the core components is checked by the unit tests above. Architecture and hyper-parameters follow Nanda et al. (2023); Grokfast follows
 Lee et al. (2024); the norm constraint follows Liu et al. (2023, Omnigrok). No external code was copied.

@@ -63,16 +63,13 @@ Cut order if short on time: E5 → 2-layer part of E2 → E4 grid size.
   and probably most of E1–E3 with ensemble batching. Measure steps/s first.
 - If the grid is too slow locally: rent one GPU (AutoDL / Colab / NYU HPC) for E1 + E2 only, same scripts.
 
-## Timeline
+## Timeline (actual)
 | date | work |
 |---|---|
-| Dec 13–14 | env, codebase, unit checks, E0 |
-| Dec 15 | (proj2 report) — E1 running in background |
-| Dec 16–17 | E1, E2 finished; first figures |
-| Dec 18–19 | E3, E4, E5 |
-| Dec 20 | failure analysis, all figures, analysis notebook |
-| Dec 21 | write report (8 pages) |
-| Dec 22 | README, repo cleanup, final check, submit PDF on Brightspace |
+| Dec 13–14 | env, codebase, unit tests, E0 |
+| Dec 14–15 | E4 tuning, E3 method comparison, E1 grid (overnight) |
+| Dec 15–16 | E2, E4b/E4c grid extensions, E5, E6, mechanism analysis, E3b; figures; report draft |
+| by Dec 22 | team writes the final report, submits PDF on Brightspace |
 
 ## References (to read / cite)
 - Power et al. 2022, *Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets*.
@@ -134,3 +131,7 @@ Cut order if short on time: E5 → 2-layer part of E2 → E4 grid size.
   only 0.10; same data only 0.13; neither 0.04 (chance 0.05). → key frequencies are fixed by the *combination* of
   init and data, not by either alone (refines the "grokking ticket" view).
 - E3b moved to MPS after E5 (CPU: 13 min / 1k steps).
+- **E3b done** (5 seeds): norm constraint r=0.85 groks 5/5 at 300–750 steps (no delay), r=1.0 at 450–900,
+  r=1.2 at 1.95k–29.9k (median 7.45k) → delay grows with the constrained norm.
+- **All experiments finished (Dec 16)**, ≈26 h of compute in total; figures regenerated from `runs/`. A report draft
+  (AAAI-21 format) is in `report/`; the team writes the final report.
